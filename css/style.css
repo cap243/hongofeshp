@@ -8,3 +8,10 @@ html {
 body {
   overflow-x: hidden;
 }
+
+/* ▼ DaisyUI v5 テーマカラー上書き（ロゴのブルー #005BAC に完全一致） ▼ */
+:root,
+[data-theme="corporate"] {
+  --color-primary: #005BAC;
+  --color-primary-content: #ffffff;
+}
