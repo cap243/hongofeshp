@@ -9,14 +9,77 @@
 </head>
 <body class="bg-base-100 text-base-content" data-transparent-nav="true">
 
+  <!-- ▼ 1. すりガラス ＋ 円形モーダルの形に沿ったスケルトンローディング（2.5秒表示） ▼ -->
+  <div id="intro-loader" class="fixed inset-0 z-[100] bg-base-100/75 backdrop-blur-md flex flex-col items-center justify-center p-4 transition-opacity duration-500">
+    <div class="relative bg-base-100/90 rounded-full w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] flex flex-col items-center justify-center p-8 shadow-xl border border-base-200 gap-4">
+      <div class="flex items-center gap-2 mb-1">
+        <img src="images/hongofes_logo_black_2027.png" alt="本郷祭2027" class="h-6 w-auto object-contain opacity-80" />
+        <span class="loading loading-spinner loading-sm text-primary"></span>
+      </div>
+      <div class="skeleton h-5 w-36 rounded-full"></div>
+      <div class="skeleton h-4 w-44 rounded"></div>
+      <div class="skeleton h-20 sm:h-24 w-48 sm:w-56 rounded-2xl my-1"></div>
+      <div class="flex gap-3 pt-2">
+        <div class="skeleton h-6 w-12 rounded"></div>
+        <div class="skeleton h-6 w-12 rounded"></div>
+        <div class="skeleton h-6 w-12 rounded"></div>
+      </div>
+      <p class="text-[11px] font-bold tracking-widest text-primary/70 animate-pulse mt-1">
+        LOADING 2027 HONGO FESTIVAL...
+      </p>
+    </div>
+  </div>
+
+  <!-- ▼ 2. 円形カウントダウンモーダル（外側クリックで閉じる） ▼ -->
+  <dialog id="countdown_modal" class="modal backdrop-blur-sm">
+    <div class="modal-box bg-transparent shadow-none p-4 max-w-none w-auto overflow-visible flex items-center justify-center">
+      <div class="aura rounded-full">
+        <div class="bg-base-100 rounded-full w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] flex flex-col items-center justify-center p-6 sm:p-10 text-center shadow-2xl border border-base-200 relative">
+          <span class="px-3.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold tracking-wider mb-2">
+            2027.9.25 SAT - 9.26 SUN
+          </span>
+          <p class="text-sm sm:text-lg font-black text-base-content/80">
+            2027本郷祭まであと
+          </p>
+          <div class="flex items-baseline justify-center my-1">
+            <span class="cd-days font-mono text-7xl sm:text-8xl font-black text-primary tracking-tighter leading-none tabular-nums">
+              277
+            </span>
+            <span class="text-2xl sm:text-3xl font-black ml-1">日！</span>
+          </div>
+          <div class="grid auto-cols-max grid-flow-col gap-3 text-center mt-2 pt-3 border-t border-base-200">
+            <div class="flex items-baseline gap-0.5">
+              <span class="countdown font-mono text-lg sm:text-xl font-bold">
+                <span class="cd-hours" style="--value:0;">0</span>
+              </span>
+              <span class="text-[10px] font-bold opacity-50">時間</span>
+            </div>
+            <div class="flex items-baseline gap-0.5">
+              <span class="countdown font-mono text-lg sm:text-xl font-bold">
+                <span class="cd-min" style="--value:0;">0</span>
+              </span>
+              <span class="text-[10px] font-bold opacity-50">分</span>
+            </div>
+            <div class="flex items-baseline gap-0.5">
+              <span class="countdown font-mono text-lg sm:text-xl font-bold text-primary">
+                <span class="cd-sec" style="--value:0;">0</span>
+              </span>
+              <span class="text-[10px] font-bold opacity-50">秒</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <form method="dialog" class="modal-backdrop bg-black/30">
+      <button>close</button>
+    </form>
+  </dialog>
+
   <div id="global-header"></div>
 
-  <!-- ▼ メインビジュアル（純粋な画像カルーセル ＋ 右下ニュース枠のみ） ▼ -->
+  <!-- ▼ 3. メインビジュアル（画像カルーセル ＋ 左下ミニチュア ＋ 右下ニュース） ▼ -->
   <section class="relative w-full h-screen min-h-[500px] overflow-hidden bg-base-200 group">
-    
-    <!-- カルーセル本体 -->
     <div id="hero-carousel" class="carousel w-full h-full scroll-smooth">
-      
       <!-- スライド1 -->
       <div id="slide1" class="carousel-item relative w-full h-full">
         <img src="images/hero1.jpg" alt="告知スライド1" class="w-full h-full object-cover" />
@@ -25,7 +88,6 @@
           <button type="button" data-target="1" class="carousel-nav-btn pointer-events-auto btn btn-circle btn-sm md:btn-md bg-black/15 hover:bg-black/40 border-none text-white/70 hover:text-white opacity-40 group-hover:opacity-80 transition">❯</button>
         </div>
       </div>
-
       <!-- スライド2 -->
       <div id="slide2" class="carousel-item relative w-full h-full">
         <img src="images/hero2.jpg" alt="告知スライド2" class="w-full h-full object-cover" />
@@ -34,7 +96,6 @@
           <button type="button" data-target="2" class="carousel-nav-btn pointer-events-auto btn btn-circle btn-sm md:btn-md bg-black/15 hover:bg-black/40 border-none text-white/70 hover:text-white opacity-40 group-hover:opacity-80 transition">❯</button>
         </div>
       </div>
-
       <!-- スライド3 -->
       <div id="slide3" class="carousel-item relative w-full h-full">
         <img src="images/hero3.jpg" alt="告知スライド3" class="w-full h-full object-cover" />
@@ -43,7 +104,6 @@
           <button type="button" data-target="3" class="carousel-nav-btn pointer-events-auto btn btn-circle btn-sm md:btn-md bg-black/15 hover:bg-black/40 border-none text-white/70 hover:text-white opacity-40 group-hover:opacity-80 transition">❯</button>
         </div>
       </div>
-
       <!-- スライド4 -->
       <div id="slide4" class="carousel-item relative w-full h-full">
         <img src="images/hero4.jpg" alt="告知スライド4" class="w-full h-full object-cover" />
@@ -53,8 +113,30 @@
         </div>
       </div>
     </div>
-    <!-- 右下フローティング最新ニュース -->
-        <a id="hero-latest-news" href="news.html" class="absolute bottom-6 right-4 sm:right-8 z-20 bg-white text-gray-900 shadow-lg rounded-xl p-4 max-w-sm w-[calc(100%-2rem)] border border-base-200 hover:scale-[1.02] transition-transform flex items-center justify-between gap-3"> </a>
+
+    <!-- ヒーロー左下：モーダル閉じると着地するミニチュア円形カウントダウン -->
+    <button
+      id="hero-mini-countdown"
+      type="button"
+      onclick="countdown_modal.showModal()"
+      title="クリックしてカウントダウンを拡大"
+      class="flex absolute bottom-6 left-4 sm:left-8 z-20 opacity-0 scale-50 transition-all duration-500 ease-out cursor-pointer group"
+    >
+      <div class="aura rounded-full">
+        <div class="bg-white text-gray-900 rounded-full w-24 h-24 sm:w-28 sm:h-28 shadow-lg border border-base-200 flex flex-col items-center justify-center p-2 group-hover:scale-105 transition-transform">
+          <span class="text-[8px] sm:text-[9px] font-bold text-primary tracking-tight">2027本郷祭まで</span>
+          <div class="flex items-baseline leading-none my-0.5">
+            <span class="text-[9px] sm:text-[10px] font-bold mr-0.5">あと</span>
+            <span class="cd-days font-mono text-2xl sm:text-3xl font-black text-primary tracking-tighter tabular-nums">277</span>
+            <span class="text-[10px] sm:text-xs font-bold ml-0.5">日</span>
+          </div>
+          <span class="text-[8px] sm:text-[9px] font-mono opacity-60">9.25 - 9.26</span>
+        </div>
+      </div>
+    </button>
+
+    <!-- ヒーロー右下：白背景の最新ニュース枠 -->
+    <a id="hero-latest-news" href="news.html" class="absolute bottom-6 right-4 sm:right-8 z-20 bg-white text-gray-900 shadow-lg rounded-xl p-3 sm:p-4 max-w-[220px] sm:max-w-sm w-full border border-base-200 hover:scale-[1.02] transition-transform flex items-center justify-between gap-2 sm:gap-3"></a>
   </section>
   <main class="max-w-6xl mx-auto px-4 py-20 space-y-24">
     <!-- 最新のお知らせ -->
@@ -69,30 +151,22 @@
       <div id="top-news-list" class="divide-y divide-base-200 border-y border-base-200"></div>
     </section>
 
-<!-- ▼ ABOUT（DaisyUI text-rotate正常化 ＋ シャドウなし画像 ＋ シンプル巨大数字実績） ▼ -->
+    <!-- 私たちについて（濃紺単色 ＋ 大曲線 ＋ DaisyUI text-rotate ＋ 巨大数字実績） -->
     <section class="relative w-screen left-1/2 -translate-x-1/2 text-white overflow-hidden">
-      
-      <!-- 上部のゆったりした大きな曲線 -->
       <div class="w-full overflow-hidden leading-none text-[#004080] -mb-px">
         <svg viewBox="0 0 1440 70" fill="none" xmlns="http://w3.org" class="w-full h-10 md:h-16" preserveAspectRatio="none">
           <path d="M0,20 Q720,85 1440,15 L1440,70 L0,70 Z" fill="currentColor" />
         </svg>
       </div>
 
-      <!-- メイン背景エリア（単色 #004080） -->
       <div class="bg-[#004080] py-16 md:py-24 px-6">
         <div class="max-w-6xl mx-auto space-y-20">
-          
-          <!-- 上段：左にテキスト ＋ 右にそのままの画像 -->
           <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            
-            <!-- 左側：見出し ＋ DaisyUI text-rotate -->
             <div class="lg:col-span-6 space-y-6">
               <h2 class="text-2xl md:text-3xl font-bold tracking-wide">
                 私たちについて
               </h2>
 
-              <!-- DaisyUI text-rotate（2行にピタッと収まるサイズ＆改行防止調整） -->
               <div class="text-2xl sm:text-3xl lg:text-[32px] xl:text-[36px] font-black leading-tight tracking-tight">
                 <div>本郷祭の</div>
                 <div class="mt-2 whitespace-nowrap">
@@ -121,7 +195,6 @@
               </div>
             </div>
 
-            <!-- 右側：シャドウ・装飾なしでそのまま貼る画像（images/about.jpg） -->
             <div class="lg:col-span-6">
               <img 
                 src="images/about.jpg" 
@@ -130,14 +203,10 @@
                 class="w-full h-auto rounded-2xl object-cover"
               />
             </div>
-
           </div>
 
-          <!-- 下段：外部に誇れる実績（シンプル＆上品な大きな数字） -->
           <div class="pt-14 border-t border-white/15">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-0 md:divide-x md:divide-white/15">
-              
-              <!-- 実績1 -->
               <div class="md:pr-10 space-y-2">
                 <p class="text-xs font-bold text-sky-200 tracking-wider">2026年度 総来場者数</p>
                 <div class="flex items-baseline gap-1.5">
@@ -147,7 +216,6 @@
                 <p class="text-xs text-white/75">2日間合計・本郷祭史上最多を記録</p>
               </div>
 
-              <!-- 実績2 -->
               <div class="md:px-10 space-y-2">
                 <p class="text-xs font-bold text-sky-200 tracking-wider">参加企画・団体数</p>
                 <div class="flex items-baseline gap-1.5">
@@ -157,7 +225,6 @@
                 <p class="text-xs text-white/75">クラス・部活動・委員会企画が集結</p>
               </div>
 
-              <!-- 実績3 -->
               <div class="md:pl-10 space-y-2">
                 <p class="text-xs font-bold text-sky-200 tracking-wider">ステージ・配信 高評価率</p>
                 <div class="flex items-baseline gap-1.5">
@@ -166,113 +233,19 @@
                 </div>
                 <p class="text-xs text-white/75">講堂音響・照明・校内配信アンケート結果</p>
               </div>
-
             </div>
           </div>
-
         </div>
       </div>
 
-      <!-- 下部のゆったりした大きな曲線 -->
       <div class="w-full overflow-hidden leading-none text-[#004080] -mt-px">
         <svg viewBox="0 0 1440 70" fill="none" xmlns="http://w3.org" class="w-full h-10 md:h-16" preserveAspectRatio="none">
           <path d="M0,0 L1440,0 L1440,25 Q720,85 0,15 Z" fill="currentColor" />
         </svg>
       </div>
-
     </section>
 
-        <!-- ACTIVITIES（数が増えても崩れないリスト形式） -->
-    <section>
-      <div class="flex justify-between items-end mb-8">
-        <div>
-          <span class="text-xs font-bold text-primary tracking-widest">ACTIVITIES</span>
-          <h2 class="text-2xl md:text-3xl font-bold">活動領域</h2>
-        </div>
-        <a href="activities.html" class="btn btn-ghost btn-sm gap-1">詳細へ <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
-      </div>
-
-      <ul class="list bg-base-100 rounded-2xl border border-base-200 divide-y divide-base-200">
-        <li class="p-4 pb-2 text-xs font-bold opacity-60 tracking-wider">HONGO FESTIVAL EXECUTIVE COMMITTEE FIELDS</li>
-
-        <!-- 01 -->
-        <li class="list-row items-center hover:bg-base-200/40 transition">
-          <div class="text-3xl md:text-4xl font-thin opacity-30 tabular-nums font-mono">01</div>
-          <div class="size-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
-            <i data-lucide="lightbulb" class="w-5 h-5"></i>
-          </div>
-          <div class="list-col-grow">
-            <div class="font-bold text-base md:text-lg">企画・全体統括</div>
-            <div class="text-xs md:text-sm opacity-70 mt-0.5">年度テーマ策定、参加団体審査、全体スケジュール・予算管理</div>
-          </div>
-          <a href="activities.html#planning" class="btn btn-square btn-ghost btn-sm" aria-label="詳細を見る">
-            <i data-lucide="chevron-right" class="w-5 h-5"></i>
-          </a>
-        </li>
-
-        <!-- 02 -->
-        <li class="list-row items-center hover:bg-base-200/40 transition">
-          <div class="text-3xl md:text-4xl font-thin opacity-30 tabular-nums font-mono">02</div>
-          <div class="size-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
-            <i data-lucide="palette" class="w-5 h-5"></i>
-          </div>
-          <div class="list-col-grow">
-            <div class="font-bold text-base md:text-lg">広報・デザイン・Web</div>
-            <div class="text-xs md:text-sm opacity-70 mt-0.5">メインビジュアル、デジタルパンフレット「Hongodori」、公式Web・SNS運用</div>
-          </div>
-          <a href="activities.html#pr" class="btn btn-square btn-ghost btn-sm" aria-label="詳細を見る">
-            <i data-lucide="chevron-right" class="w-5 h-5"></i>
-          </a>
-        </li>
-
-        <!-- 03 -->
-        <li class="list-row items-center hover:bg-base-200/40 transition">
-          <div class="text-3xl md:text-4xl font-thin opacity-30 tabular-nums font-mono">03</div>
-          <div class="size-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
-            <i data-lucide="radio" class="w-5 h-5"></i>
-          </div>
-          <div class="list-col-grow">
-            <div class="font-bold text-base md:text-lg">舞台・音響・配信技術</div>
-            <div class="text-xs md:text-sm opacity-70 mt-0.5">講堂・体育館ステージの音響照明オペレーション、ライブ配信、HFTラジオ制作</div>
-          </div>
-          <a href="activities.html#stage" class="btn btn-square btn-ghost btn-sm" aria-label="詳細を見る">
-            <i data-lucide="chevron-right" class="w-5 h-5"></i>
-          </a>
-        </li>
-
-        <!-- 04 -->
-        <li class="list-row items-center hover:bg-base-200/40 transition">
-          <div class="text-3xl md:text-4xl font-thin opacity-30 tabular-nums font-mono">04</div>
-          <div class="size-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
-            <i data-lucide="wrench" class="w-5 h-5"></i>
-          </div>
-          <div class="list-col-grow">
-            <div class="font-bold text-base md:text-lg">会場装飾・施設設備</div>
-            <div class="text-xs md:text-sm opacity-70 mt-0.5">正門アーチ・校内空間演出の施工、教室備品・電気容量の配分調整</div>
-          </div>
-          <a href="activities.html#facility" class="btn btn-square btn-ghost btn-sm" aria-label="詳細を見る">
-            <i data-lucide="chevron-right" class="w-5 h-5"></i>
-          </a>
-        </li>
-
-        <!-- 05 -->
-        <li class="list-row items-center hover:bg-base-200/40 transition">
-          <div class="text-3xl md:text-4xl font-thin opacity-30 tabular-nums font-mono">05</div>
-          <div class="size-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
-            <i data-lucide="shield-check" class="w-5 h-5"></i>
-          </div>
-          <div class="list-col-grow">
-            <div class="font-bold text-base md:text-lg">当日運営・安全管理</div>
-            <div class="text-xs md:text-sm opacity-70 mt-0.5">1.8万人規模の来場者誘導、受付・案内、防災・衛生・環境美化オペレーション</div>
-          </div>
-          <a href="activities.html#operation" class="btn btn-square btn-ghost btn-sm" aria-label="詳細を見る">
-            <i data-lucide="chevron-right" class="w-5 h-5"></i>
-          </a>
-        </li>
-      </ul>
-    </section>
-
-        <!-- PICKUP PROJECTS -->
+    <!-- 主な取り組み（PICKUP PROJECTS：バッジ付き写真カード） -->
     <section>
       <div class="flex justify-between items-end mb-8">
         <div>
@@ -281,81 +254,156 @@
         </div>
         <a href="projects.html" class="btn btn-ghost btn-sm gap-1">すべて見る <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
       </div>
-
-      <!-- JSでバッジ付き写真カードが描画されるエリア -->
       <div id="top-projects-list" class="grid md:grid-cols-3 gap-8"></div>
     </section>
   </main>
 
   <div id="global-footer"></div>
-
   <script src="js/data.js"></script>
   <script>
-    const carousel = document.getElementById("hero-carousel");
-    const totalSlides = 4;
-    let currentSlide = 0;
+    // ▼ 1. スケルトンローディング（2.5秒） → 円形モーダル表示 → 左下へ格納 ▼
+    (function initIntroAndModal() {
+      const loader = document.getElementById("intro-loader");
+      const modal = document.getElementById("countdown_modal");
+      const miniBadge = document.getElementById("hero-mini-countdown");
 
-    function goToSlide(index) {
-      currentSlide = (index + totalSlides) % totalSlides;
-      carousel.scrollTo({
-        left: carousel.clientWidth * currentSlide,
-        behavior: "smooth"
+      setTimeout(() => {
+        if (loader) {
+          loader.style.opacity = "0";
+          loader.style.pointerEvents = "none";
+          setTimeout(() => {
+            if (loader.parentNode) loader.remove();
+          }, 500);
+        }
+        if (modal && typeof modal.showModal === "function" && !modal.open) {
+          modal.showModal();
+        }
+      }, 5000);
+
+      if (modal && miniBadge) {
+        modal.addEventListener("close", () => {
+          miniBadge.classList.remove("opacity-0", "scale-50");
+          miniBadge.classList.add("opacity-100", "scale-100");
+        });
+      }
+    })();
+
+    // ▼ 2. カルーセルの自動スライド＆矢印操作 ▼
+    (function initCarousel() {
+      const carousel = document.getElementById("hero-carousel");
+      if (!carousel) return;
+      const totalSlides = 4;
+      let currentSlide = 0;
+
+      function goToSlide(index) {
+        currentSlide = (index + totalSlides) % totalSlides;
+        carousel.scrollTo({
+          left: carousel.clientWidth * currentSlide,
+          behavior: "smooth"
+        });
+      }
+
+      let slideTimer = setInterval(() => goToSlide(currentSlide + 1), 5000);
+
+      document.querySelectorAll(".carousel-nav-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          clearInterval(slideTimer);
+          goToSlide(Number(btn.dataset.target));
+          slideTimer = setInterval(() => goToSlide(currentSlide + 1), 5000);
+        });
       });
-    }
+    })();
 
-    let slideTimer = setInterval(() => goToSlide(currentSlide + 1), 5000);
+    // ▼ 3. 2027本郷祭（2027年9月25日 10:00開始）リアルタイムカウントダウン ▼
+    (function initCountdown() {
+      const targetDate = new Date("2027-09-25T10:00:00+09:00").getTime();
 
-    document.querySelectorAll(".carousel-nav-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        clearInterval(slideTimer);
-        goToSlide(Number(btn.dataset.target));
-        slideTimer = setInterval(() => goToSlide(currentSlide + 1), 5000);
-      });
-    });
+      function update() {
+        const now = new Date().getTime();
+        const diff = targetDate - now;
 
-    const latest = SITE_DATA.news[0];
-    document.getElementById("hero-latest-news").innerHTML = `
-      <div class="truncate">
-        <div class="flex items-center gap-2 text-xs mb-1">
-          <span class="font-mono font-bold text-primary">${latest.date}</span>
-          <span class="badge badge-primary badge-xs">${latest.category}</span>
-        </div>
-        <p class="text-sm font-bold truncate">${latest.title}</p>
-      </div>
-      <i data-lucide="chevron-right" class="w-5 h-5 text-primary shrink-0"></i>
-    `;
+        const days = diff > 0 ? Math.floor(diff / (1000 * 60 * 60 * 24)) : 0;
+        const hours = diff > 0 ? Math.floor((diff / (1000 * 60 * 60)) % 24) : 0;
+        const minutes = diff > 0 ? Math.floor((diff / 1000 / 60) % 60) : 0;
+        const seconds = diff > 0 ? Math.floor((diff / 1000) % 60) : 0;
 
-    document.getElementById("top-news-list").innerHTML = SITE_DATA.news.slice(0, 3).map(n => `
-      <a href="news.html" class="py-4 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 hover:bg-base-200/50 px-2 transition">
-        <span class="text-sm opacity-60 font-mono">${n.date}</span>
-        <span class="badge badge-primary badge-outline badge-sm">${n.category}</span>
-        <span class="font-medium">${n.title}</span>
-      </a>
-    `).join("");
+        document.querySelectorAll(".cd-days").forEach(el => el.textContent = days);
+        document.querySelectorAll(".cd-hours").forEach(el => {
+          el.style.setProperty("--value", hours);
+          el.textContent = hours;
+        });
+        document.querySelectorAll(".cd-min").forEach(el => {
+          el.style.setProperty("--value", minutes);
+          el.textContent = minutes;
+        });
+        document.querySelectorAll(".cd-sec").forEach(el => {
+          el.style.setProperty("--value", seconds);
+          el.textContent = seconds;
+        });
+      }
 
-    // 4. PICKUP PROJECTS（js/data.js の画像・バッジ・複数タグを反映）
-    document.getElementById("top-projects-list").innerHTML = SITE_DATA.projects.slice(0, 3).map((p, idx) => `
-      <a href="projects.html" class="card bg-base-100 border border-base-200 shadow-sm hover:shadow-md transition overflow-hidden group">
-        <figure class="aspect-video bg-base-200 overflow-hidden">
-          <img
-            src="${p.image}"
-            alt="${p.title}"
-            onerror="this.src='images/hero' + (${idx} + 1) + '.jpg'"
-            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-          />
-        </figure>
-        <div class="card-body">
-          <h3 class="card-title text-lg flex-wrap gap-2">
-            <span>${p.title}</span>
-            ${p.badge ? `<div class="badge badge-primary badge-sm">${p.badge}</div>` : ''}
-          </h3>
-          <p class="text-sm opacity-80 leading-relaxed">${p.desc}</p>
-          <div class="card-actions justify-end mt-4">
-            ${p.tags.map(tag => `<div class="badge badge-outline text-xs">${tag}</div>`).join("")}
+      update();
+      setInterval(update, 1000);
+    })();
+
+    // ▼ 4. ニュース ＆ プロジェクトの描画 ▼
+    (function renderContent() {
+      if (typeof SITE_DATA === "undefined") return;
+
+      const latest = SITE_DATA.news[0];
+      const heroNews = document.getElementById("hero-latest-news");
+      if (latest && heroNews) {
+        heroNews.innerHTML = `
+          <div class="truncate">
+            <div class="flex items-center gap-2 text-xs mb-1">
+              <span class="font-mono font-bold text-primary">${latest.date}</span>
+              <span class="badge badge-primary badge-xs">${latest.category}</span>
+            </div>
+            <p class="text-xs sm:text-sm font-bold truncate">${latest.title}</p>
           </div>
-        </div>
-      </a>
-    `).join("");
+          <i data-lucide="chevron-right" class="w-5 h-5 text-primary shrink-0"></i>
+        `;
+      }
+
+      const newsList = document.getElementById("top-news-list");
+      if (newsList) {
+        newsList.innerHTML = SITE_DATA.news.slice(0, 3).map(n => `
+          <a href="news.html" class="py-4 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 hover:bg-base-200/50 px-2 transition">
+            <span class="text-sm opacity-60 font-mono">${n.date}</span>
+            <span class="badge badge-primary badge-outline badge-sm">${n.category}</span>
+            <span class="font-medium">${n.title}</span>
+          </a>
+        `).join("");
+      }
+
+      const projList = document.getElementById("top-projects-list");
+      if (projList) {
+        projList.innerHTML = SITE_DATA.projects.slice(0, 3).map((p, idx) => `
+          <a href="projects.html" class="card bg-base-100 border border-base-200 shadow-sm hover:shadow-md transition overflow-hidden group">
+            <figure class="aspect-video bg-base-200 overflow-hidden">
+              <img
+                src="${p.image || ''}"
+                alt="${p.title}"
+                onerror="this.src='images/hero' + (${idx} + 1) + '.jpg'"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </figure>
+            <div class="card-body">
+              <h3 class="card-title text-lg flex-wrap gap-2">
+                <span>${p.title}</span>
+                ${p.badge ? `<div class="badge badge-primary badge-sm">${p.badge}</div>` : ''}
+              </h3>
+              <p class="text-sm opacity-80 leading-relaxed">${p.desc}</p>
+              <div class="card-actions justify-end mt-4">
+                ${(p.tags || []).map(tag => `<div class="badge badge-outline text-xs">${tag}</div>`).join("")}
+              </div>
+            </div>
+          </a>
+        `).join("");
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+    })();
   </script>
 </body>
 </html>
