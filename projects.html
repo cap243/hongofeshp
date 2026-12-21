@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="corporate">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROJECTS | 本郷祭実行委員会</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/layout.js"></script>
+</head>
+<body class="bg-base-100 text-base-content pt-20">
+
+  <div id="global-header"></div>
+
+  <main class="max-w-5xl mx-auto px-4 py-12 space-y-12">
+    <div class="border-b border-base-200 pb-8">
+      <span class="text-xs font-bold text-primary tracking-widest">PROJECTS</span>
+      <h1 class="text-3xl md:text-5xl font-black mt-2">主な取り組み</h1>
+      <p class="mt-4 opacity-80">本郷祭をより魅力的で快適なイベントにするための重点プロジェクトを紹介します。</p>
+    </div>
+
+    <div id="projects-container" class="grid md:grid-cols-2 gap-8"></div>
+  </main>
+
+  <div id="global-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script>
+    document.getElementById("projects-container").innerHTML = SITE_DATA.projects.map(p => `
+      <div class="card bg-base-100 border border-base-200 shadow-sm hover:shadow-md transition">
+        <div class="card-body">
+          <div class="flex justify-between items-center">
+            <span class="badge badge-primary">${p.tag}</span>
+            <span class="text-xs opacity-60 font-bold">${p.dept}</span>
+          </div>
+          <h2 class="card-title text-xl mt-3">${p.title}</h2>
+          <p class="opacity-80 leading-relaxed mt-2">${p.desc}</p>
+        </div>
+      </div>
+    `).join("");
+  </script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="corporate">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEWS | 本郷祭実行委員会</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/layout.js"></script>
+</head>
+<body class="bg-base-100 text-base-content pt-20">
+
+  <div id="global-header"></div>
+
+  <main class="max-w-4xl mx-auto px-4 py-12 space-y-10">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-base-200 pb-8">
+      <div>
+        <span class="text-xs font-bold text-primary tracking-widest">NEWS & REPORT</span>
+        <h1 class="text-3xl md:text-5xl font-black mt-2">お知らせ・活動報告</h1>
+      </div>
+      <div class="join" id="news-filters">
+        <button class="btn btn-sm join-item btn-active" data-cat="all">すべて</button>
+        <button class="btn btn-sm join-item" data-cat="お知らせ">お知らせ</button>
+        <button class="btn btn-sm join-item" data-cat="活動報告">活動報告</button>
+      </div>
+    </div>
+
+    <div id="news-container" class="space-y-4"></div>
+  </main>
+
+  <div id="global-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script>
+    const container = document.getElementById("news-container");
+    const buttons = document.querySelectorAll("#news-filters button");
+
+    function renderNews(cat = "all") {
+      const list = cat === "all" ? SITE_DATA.news : SITE_DATA.news.filter(n => n.category === cat);
+      container.innerHTML = list.map(n => `
+        <div class="collapse collapse-arrow bg-base-200">
+          <input type="checkbox" />
+          <div class="collapse-title font-bold flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-mono opacity-60">${n.date}</span>
+              <span class="badge badge-primary badge-sm">${n.category}</span>
+            </div>
+            <span>${n.title}</span>
+          </div>
+          <div class="collapse-content text-sm opacity-85 leading-relaxed">
+            <p class="pt-2 border-t border-base-300">${n.body}</p>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        buttons.forEach(b => b.classList.remove("btn-active"));
+        btn.classList.add("btn-active");
+        renderNews(btn.dataset.cat);
+      });
+    });
+
+    renderNews();
+  </script>
+</body>
+</html>

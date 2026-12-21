@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="corporate">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CONTACT | 本郷祭実行委員会</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/layout.js"></script>
+</head>
+<body class="bg-base-100 text-base-content pt-20">
+
+  <div id="global-header"></div>
+
+  <main class="max-w-2xl mx-auto px-4 py-12 space-y-10">
+    <div class="border-b border-base-200 pb-8">
+      <span class="text-xs font-bold text-primary tracking-widest">CONTACT</span>
+      <h1 class="text-3xl md:text-5xl font-black mt-2">お問い合わせ</h1>
+      <p class="mt-4 text-sm opacity-80">本郷祭および実行委員会の活動に関するご質問は、下記フォームよりお問い合わせください。</p>
+    </div>
+
+    <form id="contact-form" class="card bg-base-200 p-6 md:p-8 space-y-5">
+      <label class="form-control w-full">
+        <div class="label"><span class="label-text font-bold">お名前 <span class="text-error">*</span></span></div>
+        <input type="text" placeholder="例：本郷 太郎" class="input input-bordered w-full bg-base-100" required />
+      </label>
+
+      <label class="form-control w-full">
+        <div class="label"><span class="label-text font-bold">メールアドレス <span class="text-error">*</span></span></div>
+        <input type="email" placeholder="example@email.com" class="input input-bordered w-full bg-base-100" required />
+      </label>
+
+      <label class="form-control w-full">
+        <div class="label"><span class="label-text font-bold">お問い合わせ種別</span></div>
+        <select class="select select-bordered w-full bg-base-100">
+          <option>来場・一般公開について</option>
+          <option>実行委員会の活動・広報について</option>
+          <option>協賛・取材について</option>
+          <option>その他</option>
+        </select>
+      </label>
+
+      <label class="form-control w-full">
+        <div class="label"><span class="label-text font-bold">お問い合わせ内容 <span class="text-error">*</span></span></div>
+        <textarea class="textarea textarea-bordered h-32 bg-base-100" placeholder="ご質問内容をご記入ください" required></textarea>
+      </label>
+
+      <button type="submit" class="btn btn-primary w-full">送信する</button>
+    </form>
+
+    <div id="contact-success" class="hidden alert alert-success">
+      <i data-lucide="check-circle" class="w-6 h-6"></i>
+      <span>お問い合わせを受け付けました。内容を確認の上、担当者よりご連絡いたします。</span>
+    </div>
+  </main>
+
+  <div id="global-footer"></div>
+
+  <script>
+    document.getElementById("contact-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      e.target.classList.add("hidden");
+      document.getElementById("contact-success").classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="corporate">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>本郷祭実行委員会 | 公式サイト</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/layout.js"></script>
+</head>
+<body class="bg-base-100 text-base-content" data-transparent-nav="true">
+
+  <div id="global-header"></div>
+
+  <!-- メインビジュアル（透過ナビバーと同化） -->
+  <section class="relative w-full h-screen min-h-[600px] flex items-center justify-center overflow-hidden bg-base-200">
+    <div class="absolute inset-0 pointer-events-none select-none overflow-hidden flex items-center justify-center">
+      <span class="text-[20vw] font-black text-primary/10 tracking-tighter leading-none">HONGO</span>
+    </div>
+
+    <div class="hidden md:block absolute left-6 top-1/2 -translate-y-1/2 z-20">
+      <p class="text-xs font-bold tracking-[0.3em] uppercase opacity-60 [writing-mode:vertical-rl] rotate-180">
+        HONGO FESTIVAL EXECUTIVE COMMITTEE
+      </p>
+    </div>
+
+    <div class="relative z-10 text-center px-4 max-w-4xl">
+      <div class="badge badge-primary badge-outline font-bold mb-4 px-4 py-3">2026年度 公式特設サイト</div>
+      <h1 class="text-5xl md:text-7xl font-black tracking-tight mb-6">熱狂を設計し、<br />記憶を創る。</h1>
+      <p class="text-base md:text-lg font-medium opacity-80">本郷祭実行委員会 オフィシャルサイト</p>
+    </div>
+
+    <!-- 右下フローティング最新ニュース -->
+    <a id="hero-latest-news" href="news.html" class="absolute bottom-6 right-4 sm:right-8 z-20 bg-base-100/95 backdrop-blur shadow-lg rounded-xl p-4 max-w-sm w-[calc(100%-2rem)] border border-base-200 hover:scale-[1.02] transition-transform flex items-center justify-between gap-3"></a>
+  </section>
+
+  <main class="max-w-6xl mx-auto px-4 py-20 space-y-24">
+    <!-- 最新のお知らせ -->
+    <section>
+      <div class="flex justify-between items-end mb-6">
+        <div>
+          <span class="text-xs font-bold text-primary tracking-widest">NEWS</span>
+          <h2 class="text-2xl md:text-3xl font-bold">最新のお知らせ</h2>
+        </div>
+        <a href="news.html" class="btn btn-ghost btn-sm gap-1">一覧を見る <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+      </div>
+      <div id="top-news-list" class="divide-y divide-base-200 border-y border-base-200"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="grid md:grid-cols-2 gap-10 items-center bg-base-200 p-8 md:p-12 rounded-2xl">
+      <div>
+        <span class="text-xs font-bold text-primary tracking-widest">ABOUT US</span>
+        <h2 class="text-2xl md:text-3xl font-bold mt-1 mb-4">本郷祭を支える舞台裏のクリエイター集団</h2>
+        <p class="opacity-80 leading-relaxed mb-6">
+          来場者の笑顔と、参加団体の挑戦を最大化するために。私たちは単なる裏方ではなく、本郷祭という一つの大きな体験をデザインする生徒主体の運営組織です。
+        </p>
+        <a href="about.html" class="btn btn-primary btn-sm">詳しく見る <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="stat bg-base-100 rounded-xl shadow-sm">
+          <div class="stat-title text-xs">活動部門数</div>
+          <div class="stat-value text-primary text-3xl">4部門</div>
+          <div class="stat-desc">企画・広報・設備・運営</div>
+        </div>
+        <div class="stat bg-base-100 rounded-xl shadow-sm">
+          <div class="stat-title text-xs">活動期間</div>
+          <div class="stat-value text-3xl">12ヶ月</div>
+          <div class="stat-desc">通年での準備と改善</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVITIES -->
+    <section>
+      <div class="flex justify-between items-end mb-8">
+        <div>
+          <span class="text-xs font-bold text-primary tracking-widest">ACTIVITIES</span>
+          <h2 class="text-2xl md:text-3xl font-bold">4つの活動領域</h2>
+        </div>
+        <a href="activities.html" class="btn btn-ghost btn-sm gap-1">詳細へ <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <a href="activities.html#planning" class="card bg-base-100 border border-base-200 hover:border-primary transition">
+          <div class="card-body">
+            <i data-lucide="lightbulb" class="w-8 h-8 text-primary mb-2"></i>
+            <h3 class="card-title text-lg">企画・運営</h3>
+            <p class="text-sm opacity-75">テーマ策定やステージ・全体企画の立案と進行管理</p>
+          </div>
+        </a>
+        <a href="activities.html#pr" class="card bg-base-100 border border-base-200 hover:border-primary transition">
+          <div class="card-body">
+            <i data-lucide="palette" class="w-8 h-8 text-primary mb-2"></i>
+            <h3 class="card-title text-lg">広報・デザイン</h3>
+            <p class="text-sm opacity-75">ポスター、パンフレット、SNS、Webサイトの制作</p>
+          </div>
+        </a>
+        <a href="activities.html#facility" class="card bg-base-100 border border-base-200 hover:border-primary transition">
+          <div class="card-body">
+            <i data-lucide="wrench" class="w-8 h-8 text-primary mb-2"></i>
+            <h3 class="card-title text-lg">会場・設備</h3>
+            <p class="text-sm opacity-75">校内装飾、備品手配、音響・照明のインフラ構築</p>
+          </div>
+        </a>
+        <a href="activities.html#operation" class="card bg-base-100 border border-base-200 hover:border-primary transition">
+          <div class="card-body">
+            <i data-lucide="shield-check" class="w-8 h-8 text-primary mb-2"></i>
+            <h3 class="card-title text-lg">当日運営</h3>
+            <p class="text-sm opacity-75">来場者誘導、安全管理、トラブル対応の統括</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- PICKUP PROJECTS -->
+    <section>
+      <div class="flex justify-between items-end mb-8">
+        <div>
+          <span class="text-xs font-bold text-primary tracking-widest">PICKUP PROJECTS</span>
+          <h2 class="text-2xl md:text-3xl font-bold">主な取り組み</h2>
+        </div>
+        <a href="projects.html" class="btn btn-ghost btn-sm gap-1">すべて見る <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+      </div>
+      <div id="top-projects-list" class="grid md:grid-cols-3 gap-6"></div>
+    </section>
+  </main>
+
+  <div id="global-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script>
+    const latest = SITE_DATA.news[0];
+    document.getElementById("hero-latest-news").innerHTML = `
+      <div class="truncate">
+        <div class="flex items-center gap-2 text-xs mb-1">
+          <span class="font-mono font-bold text-primary">${latest.date}</span>
+          <span class="badge badge-primary badge-xs">${latest.category}</span>
+        </div>
+        <p class="text-sm font-bold truncate">${latest.title}</p>
+      </div>
+      <i data-lucide="chevron-right" class="w-5 h-5 text-primary shrink-0"></i>
+    `;
+
+    document.getElementById("top-news-list").innerHTML = SITE_DATA.news.slice(0, 3).map(n => `
+      <a href="news.html" class="py-4 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 hover:bg-base-200/50 px-2 transition">
+        <span class="text-sm opacity-60 font-mono">${n.date}</span>
+        <span class="badge badge-primary badge-outline badge-sm">${n.category}</span>
+        <span class="font-medium">${n.title}</span>
+      </a>
+    `).join("");
+
+    document.getElementById("top-projects-list").innerHTML = SITE_DATA.projects.slice(0, 3).map(p => `
+      <div class="card bg-base-200">
+        <div class="card-body">
+          <span class="badge badge-primary badge-outline w-fit">${p.tag}</span>
+          <h3 class="card-title mt-2">${p.title}</h3>
+          <p class="text-sm opacity-80">${p.desc}</p>
+        </div>
+      </div>
+    `).join("");
+  </script>
+</body>
+</html>
