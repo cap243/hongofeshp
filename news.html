@@ -1,67 +1,113 @@
 <!DOCTYPE html>
 <html lang="ja" data-theme="corporate">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEWS | 本郷祭実行委員会</title>
-  <link rel="stylesheet" href="css/style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEWS | 本郷祭実行委員会 2027</title>
+  <link rel="stylesheet" href="css/style.css">
   <script src="js/layout.js"></script>
+  <script src="js/data.js"></script>
 </head>
-<body class="bg-base-100 text-base-content pt-20">
+<body class="bg-base-100 text-base-content antialiased selection:bg-primary selection:text-white flex flex-col min-h-screen">
 
+  <!-- 共通ナビゲーションバー -->
   <div id="global-header"></div>
 
-  <main class="max-w-4xl mx-auto px-4 py-12 space-y-10">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-base-200 pb-8">
-      <div>
-        <span class="text-xs font-bold text-primary tracking-widest">NEWS & REPORT</span>
-        <h1 class="text-3xl md:text-5xl font-black mt-2">お知らせ・活動報告</h1>
-      </div>
-      <div class="join" id="news-filters">
-        <button class="btn btn-sm join-item btn-active" data-cat="all">すべて</button>
-        <button class="btn btn-sm join-item" data-cat="お知らせ">お知らせ</button>
-        <button class="btn btn-sm join-item" data-cat="活動報告">活動報告</button>
-      </div>
-    </div>
+  <!-- メインコンテンツ -->
+  <main class="flex-grow pt-28 pb-16">
+    <div class="max-w-4xl mx-auto px-6">
 
-    <div id="news-container" class="space-y-4"></div>
+      <!-- ページタイトル -->
+      <div class="mb-10">
+        <p class="text-sm font-bold tracking-widest text-primary mb-2">NEWS & REPORT</p>
+        <h1 class="text-3xl sm:text-4xl font-bold text-base-content">お知らせ・活動報告</h1>
+        <p class="text-base-content/70 mt-3 text-sm sm:text-base">
+          2027年度本郷祭に向けた準備状況や、実行委員会からのお知らせを掲載しています。
+        </p>
+      </div>
+
+      <!-- カテゴリフィルター -->
+      <div id="category-filters" class="flex flex-wrap gap-2 mb-8">
+        <button type="button" data-category="ALL" class="filter-btn btn btn-sm btn-primary rounded-full px-5">すべて</button>
+        <button type="button" data-category="お知らせ" class="filter-btn btn btn-sm btn-ghost bg-white border border-base-200 rounded-full px-5">お知らせ</button>
+        <button type="button" data-category="活動報告" class="filter-btn btn btn-sm btn-ghost bg-white border border-base-200 rounded-full px-5">活動報告</button>
+      </div>
+
+      <!-- ニュース一覧リスト -->
+      <div id="news-list" class="bg-white rounded-2xl border border-base-200 divide-y divide-base-200 overflow-hidden shadow-sm">
+        <!-- JSで描画 -->
+      </div>
+
+    </div>
   </main>
 
+  <!-- 共通フッター -->
   <div id="global-footer"></div>
 
-  <script src="js/data.js"></script>
   <script>
-    const container = document.getElementById("news-container");
-    const buttons = document.querySelectorAll("#news-filters button");
+    document.addEventListener("DOMContentLoaded", () => {
+      const listContainer = document.getElementById("news-list");
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const allNews = (typeof SITE_DATA !== "undefined" && Array.isArray(SITE_DATA.news)) ? SITE_DATA.news : [];
 
-    function renderNews(cat = "all") {
-      const list = cat === "all" ? SITE_DATA.news : SITE_DATA.news.filter(n => n.category === cat);
-      container.innerHTML = list.map(n => `
-        <div class="collapse collapse-arrow bg-base-200">
-          <input type="checkbox" />
-          <div class="collapse-title font-bold flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-            <div class="flex items-center gap-2">
-              <span class="text-xs font-mono opacity-60">${n.date}</span>
-              <span class="badge badge-primary badge-sm">${n.category}</span>
+      function renderNews(category) {
+        const filtered = category === "ALL"
+          ? allNews
+          : allNews.filter(item => item.category === category);
+
+        if (filtered.length === 0) {
+          listContainer.innerHTML = `
+            <div class="p-12 text-center text-base-content/50 text-sm">
+              該当するお知らせはありません。
             </div>
-            <span>${n.title}</span>
-          </div>
-          <div class="collapse-content text-sm opacity-85 leading-relaxed">
-            <p class="pt-2 border-t border-base-300">${n.body}</p>
-          </div>
-        </div>
-      `).join("");
-    }
+          `;
+          return;
+        }
 
-    buttons.forEach(btn => {
-      btn.addEventListener("click", () => {
-        buttons.forEach(b => b.classList.remove("btn-active"));
-        btn.classList.add("btn-active");
-        renderNews(btn.dataset.cat);
+        listContainer.innerHTML = filtered.map(item => {
+          const badgeClass = item.category === "活動報告"
+            ? "badge-primary text-white"
+            : "badge-ghost bg-base-200 text-base-content/80";
+
+          return `
+            <a href="news-detail.html?id=${item.id}" class="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-6 hover:bg-base-200/40 transition-colors">
+              <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 min-w-0">
+                <div class="flex items-center gap-3 shrink-0">
+                  <time class="text-sm text-base-content/60 font-medium">${item.date}</time>
+                  <span class="badge ${badgeClass} badge-sm font-bold px-2.5 py-2">${item.category}</span>
+                </div>
+                <h2 class="text-base font-bold text-base-content group-hover:text-primary transition-colors truncate">
+                  ${item.title}
+                </h2>
+              </div>
+              <div class="flex items-center text-primary text-xs font-bold shrink-0 self-end sm:self-center">
+                <span>詳細を読む</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </a>
+          `;
+        }).join("");
+
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      // フィルターボタンの切り替え処理
+      filterButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          filterButtons.forEach(b => {
+            b.classList.remove("btn-primary");
+            b.classList.add("btn-ghost", "bg-white", "border", "border-base-200");
+          });
+          btn.classList.remove("btn-ghost", "bg-white", "border", "border-base-200");
+          btn.classList.add("btn-primary");
+
+          renderNews(btn.dataset.category);
+        });
       });
-    });
 
-    renderNews();
+      // 初期表示
+      renderNews("ALL");
+    });
   </script>
 </body>
 </html>

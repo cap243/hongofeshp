@@ -9,59 +9,64 @@
 </head>
 <body class="bg-base-100 text-base-content" data-transparent-nav="true">
 
-  <!-- ▼ 1. すりガラス ＋ 円形モーダルの形に沿ったスケルトンローディング（2.5秒表示） ▼ -->
-  <div id="intro-loader" class="fixed inset-0 z-[100] bg-base-100/75 backdrop-blur-md flex flex-col items-center justify-center p-4 transition-opacity duration-500">
-    <div class="relative bg-base-100/90 rounded-full w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] flex flex-col items-center justify-center p-8 shadow-xl border border-base-200 gap-4">
-      <div class="flex items-center gap-2 mb-1">
-        <img src="images/hongofes_logo_black_2027.png" alt="本郷祭2027" class="h-6 w-auto object-contain opacity-80" />
-        <span class="loading loading-spinner loading-sm text-primary"></span>
-      </div>
-      <div class="skeleton h-5 w-36 rounded-full"></div>
-      <div class="skeleton h-4 w-44 rounded"></div>
-      <div class="skeleton h-20 sm:h-24 w-48 sm:w-56 rounded-2xl my-1"></div>
+  <!-- ▼ 1. 2段階オープニングローディング（前半5秒：スピナー / 後半5秒：外円付きの円形スケルトン） ▼ -->
+  <div id="intro-loader" class="fixed inset-0 z-[100] bg-base-100/80 backdrop-blur-md flex flex-col items-center justify-center p-4 transition-opacity duration-700">
+    <!-- 段階A（0〜5秒）：ロゴ ＋ スピナー -->
+    <div id="loader-phase-spinner" class="flex flex-col items-center justify-center gap-4 transition-opacity duration-500">
+      <img src="images/hongofes_logo_black_2027.png" alt="本郷祭2027" class="h-11 sm:h-12 w-auto object-contain" />
+      <span class="loading loading-spinner loading-md text-primary"></span>
+    </div>
+
+    <!-- 段階B（5〜10秒）：外円（白い丸い土台）が存在する円形スケルトン -->
+    <div id="loader-phase-skeleton" class="hidden opacity-0 transition-opacity duration-500 bg-white rounded-full w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] flex-col items-center justify-center p-8 shadow-xl border border-base-200 gap-4">
+      <div class="skeleton h-5 w-44 rounded-full"></div>
+      <div class="skeleton h-4 w-36 rounded"></div>
+      <div class="skeleton h-20 sm:h-24 w-44 sm:w-52 rounded-2xl my-1"></div>
       <div class="flex gap-3 pt-2">
-        <div class="skeleton h-6 w-12 rounded"></div>
-        <div class="skeleton h-6 w-12 rounded"></div>
-        <div class="skeleton h-6 w-12 rounded"></div>
+        <div class="skeleton h-5 w-11 rounded"></div>
+        <div class="skeleton h-5 w-11 rounded"></div>
+        <div class="skeleton h-5 w-11 rounded"></div>
       </div>
-      <p class="text-[11px] font-bold tracking-widest text-primary/70 animate-pulse mt-1">
-        LOADING 2027 HONGO FESTIVAL...
-      </p>
     </div>
   </div>
 
-  <!-- ▼ 2. 円形カウントダウンモーダル（外側クリックで閉じる） ▼ -->
+  <!-- ▼ 2. 円形カウントダウンモーダル（DaisyUI公式 aura を円形外周に適用） ▼ -->
   <dialog id="countdown_modal" class="modal backdrop-blur-sm">
-    <div class="modal-box bg-transparent shadow-none p-4 max-w-none w-auto overflow-visible flex items-center justify-center">
+    <div class="modal-box bg-transparent shadow-none border-none outline-none p-8 max-w-none w-auto overflow-visible flex items-center justify-center">
+      <!-- ご指定の DaisyUI aura を円形で適用 -->
       <div class="aura rounded-full">
-        <div class="bg-base-100 rounded-full w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] flex flex-col items-center justify-center p-6 sm:p-10 text-center shadow-2xl border border-base-200 relative">
-          <span class="px-3.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold tracking-wider mb-2">
-            2027.9.25 SAT - 9.26 SUN
+        <div class="bg-white text-gray-900 rounded-full w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] flex flex-col items-center justify-center p-6 sm:p-10 text-center shadow-lg border border-base-200 relative">
+          
+          <span class="px-3.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold tracking-wide mb-2.5">
+            開催日：2027.9.25(土) - 9.26(日)
           </span>
-          <p class="text-sm sm:text-lg font-black text-base-content/80">
+
+          <p class="text-sm sm:text-lg font-black text-gray-700">
             2027本郷祭まであと
           </p>
+
           <div class="flex items-baseline justify-center my-1">
             <span class="cd-days font-mono text-7xl sm:text-8xl font-black text-primary tracking-tighter leading-none tabular-nums">
               277
             </span>
             <span class="text-2xl sm:text-3xl font-black ml-1">日！</span>
           </div>
-          <div class="grid auto-cols-max grid-flow-col gap-3 text-center mt-2 pt-3 border-t border-base-200">
+
+          <div class="grid auto-cols-max grid-flow-col gap-3 text-center mt-2 pt-3 border-t border-gray-200">
             <div class="flex items-baseline gap-0.5">
-              <span class="countdown font-mono text-lg sm:text-xl font-bold">
+              <span class="countdown font-mono text-lg sm:text-xl font-bold text-gray-900">
                 <span class="cd-hours" style="--value:0;">0</span>
               </span>
               <span class="text-[10px] font-bold opacity-50">時間</span>
             </div>
             <div class="flex items-baseline gap-0.5">
-              <span class="countdown font-mono text-lg sm:text-xl font-bold">
+              <span class="countdown font-mono text-lg sm:text-xl font-bold text-gray-900">
                 <span class="cd-min" style="--value:0;">0</span>
               </span>
               <span class="text-[10px] font-bold opacity-50">分</span>
             </div>
             <div class="flex items-baseline gap-0.5">
-              <span class="countdown font-mono text-lg sm:text-xl font-bold text-primary">
+              <span class="countdown font-mono text-lg sm:text-xl font-bold text-gray-900">
                 <span class="cd-sec" style="--value:0;">0</span>
               </span>
               <span class="text-[10px] font-bold opacity-50">秒</span>
@@ -70,11 +75,12 @@
         </div>
       </div>
     </div>
-    <form method="dialog" class="modal-backdrop bg-black/30">
+    <form method="dialog" class="modal-backdrop bg-black/25">
       <button>close</button>
     </form>
   </dialog>
 
+  <!-- ▼ 共通ナビバー ▼ -->
   <div id="global-header"></div>
 
   <!-- ▼ 3. メインビジュアル（画像カルーセル ＋ 左下ミニチュア ＋ 右下ニュース） ▼ -->
@@ -122,8 +128,8 @@
       title="クリックしてカウントダウンを拡大"
       class="flex absolute bottom-6 left-4 sm:left-8 z-20 opacity-0 scale-50 transition-all duration-500 ease-out cursor-pointer group"
     >
-      <div class="aura rounded-full">
-        <div class="bg-white text-gray-900 rounded-full w-24 h-24 sm:w-28 sm:h-28 shadow-lg border border-base-200 flex flex-col items-center justify-center p-2 group-hover:scale-105 transition-transform">
+      <div class="rounded-full shadow-[0_0_25px_rgba(0,91,172,0.25)]">
+        <div class="bg-white text-gray-900 rounded-full w-24 h-24 sm:w-28 sm:h-28 border border-primary/15 flex flex-col items-center justify-center p-2 group-hover:scale-105 transition-transform">
           <span class="text-[8px] sm:text-[9px] font-bold text-primary tracking-tight">2027本郷祭まで</span>
           <div class="flex items-baseline leading-none my-0.5">
             <span class="text-[9px] sm:text-[10px] font-bold mr-0.5">あと</span>
@@ -261,25 +267,44 @@
   <div id="global-footer"></div>
   <script src="js/data.js"></script>
   <script>
-    // ▼ 1. スケルトンローディング（2.5秒） → 円形モーダル表示 → 左下へ格納 ▼
+    // ▼ 1. 2段階ローディング（0〜5秒スピナー → 5〜10秒円形スケルトン → 10秒後にモーダル表示） ▼
     (function initIntroAndModal() {
       const loader = document.getElementById("intro-loader");
+      const phaseSpinner = document.getElementById("loader-phase-spinner");
+      const phaseSkeleton = document.getElementById("loader-phase-skeleton");
       const modal = document.getElementById("countdown_modal");
       const miniBadge = document.getElementById("hero-mini-countdown");
 
+      // 【5秒後】スピナーから円形スケルトンへ切り替え
+      setTimeout(() => {
+        if (phaseSpinner && phaseSkeleton) {
+          phaseSpinner.style.opacity = "0";
+          setTimeout(() => {
+            phaseSpinner.classList.add("hidden");
+            phaseSkeleton.classList.remove("hidden");
+            phaseSkeleton.classList.add("flex");
+            requestAnimationFrame(() => {
+              phaseSkeleton.style.opacity = "1";
+            });
+          }, 400);
+        }
+      }, 5000);
+
+      // 【10秒後】スケルトンを消して本物の円形カウントダウンモーダルを表示
       setTimeout(() => {
         if (loader) {
           loader.style.opacity = "0";
           loader.style.pointerEvents = "none";
           setTimeout(() => {
             if (loader.parentNode) loader.remove();
-          }, 500);
+          }, 600);
         }
         if (modal && typeof modal.showModal === "function" && !modal.open) {
           modal.showModal();
         }
-      }, 5000);
+      }, 10000);
 
+      // モーダルが閉じたらヒーロー左下にミニチュアを表示
       if (modal && miniBadge) {
         modal.addEventListener("close", () => {
           miniBadge.classList.remove("opacity-0", "scale-50");
@@ -368,7 +393,7 @@
       const newsList = document.getElementById("top-news-list");
       if (newsList) {
         newsList.innerHTML = SITE_DATA.news.slice(0, 3).map(n => `
-          <a href="news.html" class="py-4 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 hover:bg-base-200/50 px-2 transition">
+          <a href="news-detail.html?id=${n.id}" class="py-4 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 hover:bg-base-200/50 px-2 transition">
             <span class="text-sm opacity-60 font-mono">${n.date}</span>
             <span class="badge badge-primary badge-outline badge-sm">${n.category}</span>
             <span class="font-medium">${n.title}</span>

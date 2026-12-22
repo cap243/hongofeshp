@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="corporate">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>お知らせ詳細 | 本郷祭実行委員会 2027</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/layout.js"></script>
+  <script src="js/data.js"></script>
+</head>
+<body class="bg-base-100 text-base-content antialiased selection:bg-primary selection:text-white flex flex-col min-h-screen">
+
+  <!-- 共通ナビゲーションバー（layout.jsで自動挿入） -->
+  <div id="global-header"></div>
+
+  <!-- メインコンテンツ -->
+  <main class="flex-grow pt-28 pb-16">
+    <div class="max-w-3xl mx-auto px-6">
+      
+      <!-- パンくずリスト -->
+      <nav class="text-xs sm:text-sm text-base-content/60 mb-8 flex items-center gap-2">
+        <a href="index.html" class="hover:text-primary transition-colors">TOP</a>
+        <span>/</span>
+        <a href="news.html" class="hover:text-primary transition-colors">NEWS</a>
+        <span>/</span>
+        <span id="breadcrumb-title" class="truncate max-w-[200px] sm:max-w-sm text-base-content/80">記事詳細</span>
+      </nav>
+
+      <!-- 記事本体 -->
+      <article id="article-container" class="bg-white rounded-2xl p-6 sm:p-10 shadow-sm border border-base-200">
+        <div class="flex flex-col gap-3 py-12 items-center justify-center text-base-content/50">
+          <span class="loading loading-spinner loading-md text-primary"></span>
+          <p class="text-sm">記事を読み込んでいます...</p>
+        </div>
+      </article>
+
+      <!-- 前後の記事ナビゲーション -->
+      <div id="article-nav" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8 hidden">
+        <a id="prev-article" href="#" class="group flex items-center gap-3 p-4 rounded-xl bg-white border border-base-200 hover:border-primary/40 transition-all">
+          <i data-lucide="chevron-left" class="w-5 h-5 text-base-content/40 group-hover:text-primary shrink-0 transition-colors"></i>
+          <div class="overflow-hidden">
+            <span class="text-xs text-base-content/50 block">新しい記事</span>
+            <span id="prev-title" class="text-sm font-bold text-base-content group-hover:text-primary truncate block transition-colors"></span>
+          </div>
+        </a>
+        <a id="next-article" href="#" class="group flex items-center justify-end gap-3 p-4 rounded-xl bg-white border border-base-200 hover:border-primary/40 transition-all text-right">
+          <div class="overflow-hidden">
+            <span class="text-xs text-base-content/50 block">前の記事</span>
+            <span id="next-title" class="text-sm font-bold text-base-content group-hover:text-primary truncate block transition-colors"></span>
+          </div>
+          <i data-lucide="chevron-right" class="w-5 h-5 text-base-content/40 group-hover:text-primary shrink-0 transition-colors"></i>
+        </a>
+      </div>
+
+      <!-- 一覧に戻るボタン -->
+      <div class="mt-12 text-center">
+        <a href="news.html" class="btn btn-outline btn-primary rounded-full px-8">
+          <i data-lucide="arrow-left" class="w-4 h-4 mr-1"></i>
+          お知らせ一覧へ戻る
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- 共通フッター（layout.jsで自動挿入） -->
+  <div id="global-footer"></div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const idParam = params.get("id");
+      const container = document.getElementById("article-container");
+      const breadcrumbTitle = document.getElementById("breadcrumb-title");
+
+      const list = (typeof SITE_DATA !== "undefined" && Array.isArray(SITE_DATA.news)) ? SITE_DATA.news : [];
+      
+      let currentIndex = list.findIndex(item => String(item.id) === String(idParam));
+      if (currentIndex === -1 && list.length > 0 && !idParam) {
+        currentIndex = 0;
+      }
+
+      if (currentIndex === -1) {
+        breadcrumbTitle.textContent = "記事が見つかりません";
+        container.innerHTML = `
+          <div class="text-center py-12">
+            <p class="text-lg font-bold mb-2">お探しの記事が見つかりませんでした</p>
+            <p class="text-sm text-base-content/60">URLが変更されたか、削除された可能性があります。</p>
+          </div>
+        `;
+        return;
+      }
+
+      const article = list[currentIndex];
+      document.title = `${article.title} | 本郷祭実行委員会 2027`;
+      breadcrumbTitle.textContent = article.title;
+
+      const badgeClass = article.category === "活動報告"
+        ? "badge-primary text-white"
+        : "badge-ghost bg-base-200 text-base-content/80";
+
+      const formattedBody = (article.body || "")
+        .split("\n\n")
+        .map(para => `<p class="mb-5 leading-relaxed text-base-content/90">${para.replace(/\n/g, "<br>")}</p>`)
+        .join("");
+
+      const imageHtml = article.image
+        ? `<figure class="my-8 rounded-xl overflow-hidden bg-base-200">
+             <img src="${article.image}" alt="${article.title}" class="w-full max-h-[420px] object-cover">
+           </figure>`
+        : "";
+
+      container.innerHTML = `
+        <header class="border-b border-base-200 pb-6 mb-8">
+          <div class="flex flex-wrap items-center gap-3 mb-3">
+            <time class="text-sm font-medium text-base-content/60 tracking-wide">${article.date}</time>
+            <span class="badge ${badgeClass} badge-sm font-bold px-3 py-2.5">${article.category}</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl md:text-3xl font-bold leading-snug text-base-content">${article.title}</h1>
+        </header>
+        ${imageHtml}
+        <div class="text-base">
+          ${formattedBody}
+        </div>
+      `;
+
+      // 前後の記事ナビゲーション制御
+      const navWrapper = document.getElementById("article-nav");
+      const prevBtn = document.getElementById("prev-article");
+      const nextBtn = document.getElementById("next-article");
+
+      if (list.length > 1) {
+        navWrapper.classList.remove("hidden");
+
+        if (currentIndex > 0) {
+          const prevItem = list[currentIndex - 1];
+          prevBtn.href = `news-detail.html?id=${prevItem.id}`;
+          document.getElementById("prev-title").textContent = prevItem.title;
+        } else {
+          prevBtn.classList.add("invisible", "pointer-events-none");
+        }
+
+        if (currentIndex < list.length - 1) {
+          const nextItem = list[currentIndex + 1];
+          nextBtn.href = `news-detail.html?id=${nextItem.id}`;
+          document.getElementById("next-title").textContent = nextItem.title;
+        } else {
+          nextBtn.classList.add("invisible", "pointer-events-none");
+        }
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
