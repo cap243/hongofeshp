@@ -1,64 +1,53 @@
 <!DOCTYPE html>
 <html lang="ja" data-theme="corporate">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ARCHIVE | 本郷祭実行委員会</title>
-  <link rel="stylesheet" href="css/style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>記録 | 本郷祭実行委員会 2027</title>
+  <link rel="stylesheet" href="css/style.css">
   <script src="js/layout.js"></script>
-</head>
-<body class="bg-base-100 text-base-content pt-20">
-
-  <div id="global-header"></div>
-
-  <main class="max-w-5xl mx-auto px-4 py-12 space-y-12">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-base-200 pb-8">
-      <div>
-        <span class="text-xs font-bold text-primary tracking-widest">ARCHIVE</span>
-        <h1 class="text-3xl md:text-5xl font-black mt-2">アーカイブ</h1>
-      </div>
-      <div class="join" id="archive-filters">
-        <button class="btn btn-sm join-item btn-active" data-year="all">すべて</button>
-        <button class="btn btn-sm join-item" data-year="2025">2025年度</button>
-        <button class="btn btn-sm join-item" data-year="2024">2024年度</button>
-      </div>
-    </div>
-
-    <div id="archive-grid" class="grid md:grid-cols-3 gap-6"></div>
-  </main>
-
-  <div id="global-footer"></div>
-
   <script src="js/data.js"></script>
+</head>
+<body class="bg-base-100 text-base-content antialiased">
+  <div id="global-header"></div>
+  <main class="max-w-5xl mx-auto px-6 pt-28 pb-8">
+    <div class="breadcrumbs text-sm mb-8"><ul><li><a href="index.html">ホーム</a></li><li>これまでの記録</li></ul></div>
+    <h1 class="text-4xl md:text-6xl font-bold">これまでの記録</h1>
+    <p class="mt-6 mb-12 leading-loose">過去の本郷祭の実績と制作物を、年度ごとにまとめています。</p>
+    <div id="tabs" role="tablist" class="tabs tabs-border mb-8"></div>
+    <div id="list" class="space-y-16"></div>
+  </main>
+  <div id="global-footer"></div>
   <script>
-    const grid = document.getElementById("archive-grid");
-    const btns = document.querySelectorAll("#archive-filters button");
-
-    function renderArchive(year = "all") {
-      const list = year === "all" ? SITE_DATA.archive : SITE_DATA.archive.filter(a => a.year === year);
-      grid.innerHTML = list.map(item => `
-        <div class="card bg-base-200">
-          <div class="card-body">
-            <div class="flex justify-between items-center">
-              <span class="badge badge-primary font-mono">${item.year}</span>
-              <span class="text-xs opacity-70">${item.type}</span>
-            </div>
-            <h2 class="card-title text-lg mt-2">${item.title}</h2>
-            <p class="text-sm opacity-80">${item.desc}</p>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    btns.forEach(btn => {
-      btn.addEventListener("click", () => {
-        btns.forEach(b => b.classList.remove("btn-active"));
-        btn.classList.add("btn-active");
-        renderArchive(btn.dataset.year);
+    const tabs = document.getElementById("tabs");
+    function makeTabs(keys, draw) {
+      ["すべて", ...keys].forEach((key, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = i ? "tab" : "tab tab-active";
+        b.textContent = key;
+        b.onclick = () => {
+          tabs.querySelectorAll(".tab").forEach(x => x.classList.toggle("tab-active", x === b));
+          draw(key);
+        };
+        tabs.appendChild(b);
       });
+      draw("すべて");
+    }
+    const years = [...new Set(SITE_DATA.archive.map(a => a.year))].sort().reverse();
+    makeTabs(years.map(y => y + "年度"), key => {
+      document.getElementById("list").innerHTML = years.filter(y => key === "すべて" || key === y + "年度").map(y => `
+        <section class="grid md:grid-cols-[10rem_1fr] gap-6">
+          <h2 class="text-4xl font-bold text-primary tabular-nums">${y}<span class="text-base ml-1">年度</span></h2>
+          <div class="grid sm:grid-cols-2 gap-6">${SITE_DATA.archive.filter(a => a.year === y).map(a => `
+            <article class="card bg-base-100 shadow-sm"><div class="card-body">
+              <h3 class="card-title">${a.title}</h3>
+              <p class="leading-loose">${a.desc}</p>
+              <div class="card-actions justify-end"><span class="badge badge-outline">${a.type}</span></div>
+            </div></article>`).join("")}
+          </div>
+        </section>`).join("");
     });
-
-    renderArchive();
   </script>
 </body>
 </html>

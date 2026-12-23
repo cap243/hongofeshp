@@ -5,11 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>本郷祭実行委員会 2027 | 公式サイト</title>
   <link rel="stylesheet" href="css/style.css" />
+  <script>
+    // 同じタブで2回目以降はオープニングを出さない（描画前に判定してちらつきを防ぐ）
+    try { if (sessionStorage.getItem("hfIntroSeen")) document.documentElement.classList.add("intro-seen"); if (sessionStorage.getItem("hfToastClosed")) document.documentElement.classList.add("toast-closed"); } catch (e) {}
+  </script>
   <script src="js/layout.js"></script>
 </head>
 <body class="bg-base-100 text-base-content" data-transparent-nav="true">
 
-  <!-- ▼ 1. 2段階オープニングローディング（前半5秒：スピナー / 後半5秒：外円付きの円形スケルトン） ▼ -->
+  <!-- ▼ 1. 2段階オープニングローディング（前半5秒：スピナー / 後半5秒：骨組み表示） ▼ -->
   <div id="intro-loader" class="fixed inset-0 z-[100] bg-base-100/80 backdrop-blur-md flex flex-col items-center justify-center p-4 transition-opacity duration-700">
     <!-- 段階A（0〜5秒）：ロゴ ＋ スピナー -->
     <div id="loader-phase-spinner" class="flex flex-col items-center justify-center gap-4 transition-opacity duration-500">
@@ -17,8 +21,8 @@
       <span class="loading loading-spinner loading-md text-primary"></span>
     </div>
 
-    <!-- 段階B（5〜10秒）：外円（白い丸い土台）が存在する円形スケルトン -->
-    <div id="loader-phase-skeleton" class="hidden opacity-0 transition-opacity duration-500 bg-white rounded-full w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] flex-col items-center justify-center p-8 shadow-xl border border-base-200 gap-4">
+    <!-- 段階B（5〜10秒）：外円（白い丸い土台）が存在する骨組み表示 -->
+    <div id="loader-phase-skeleton" class="hidden opacity-0 transition-opacity duration-500 bg-white rounded-full w-[min(84vw,27rem)] aspect-square flex-col items-center justify-center p-10 gap-4 shadow-sm">
       <div class="skeleton h-5 w-44 rounded-full"></div>
       <div class="skeleton h-4 w-36 rounded"></div>
       <div class="skeleton h-20 sm:h-24 w-44 sm:w-52 rounded-2xl my-1"></div>
@@ -30,54 +34,20 @@
     </div>
   </div>
 
-  <!-- ▼ 2. 円形カウントダウンモーダル（DaisyUI公式 aura を円形外周に適用） ▼ -->
-  <dialog id="countdown_modal" class="modal backdrop-blur-sm">
-    <div class="modal-box bg-transparent shadow-none border-none outline-none p-8 max-w-none w-auto overflow-visible flex items-center justify-center">
-      <!-- ご指定の DaisyUI aura を円形で適用 -->
-      <div class="aura rounded-full">
-        <div class="bg-white text-gray-900 rounded-full w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] flex flex-col items-center justify-center p-6 sm:p-10 text-center shadow-lg border border-base-200 relative">
-          
-          <span class="px-3.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold tracking-wide mb-2.5">
-            開催日：2027.9.25(土) - 9.26(日)
-          </span>
-
-          <p class="text-sm sm:text-lg font-black text-gray-700">
-            2027本郷祭まであと
-          </p>
-
-          <div class="flex items-baseline justify-center my-1">
-            <span class="cd-days font-mono text-7xl sm:text-8xl font-black text-primary tracking-tighter leading-none tabular-nums">
-              277
-            </span>
-            <span class="text-2xl sm:text-3xl font-black ml-1">日！</span>
-          </div>
-
-          <div class="grid auto-cols-max grid-flow-col gap-3 text-center mt-2 pt-3 border-t border-gray-200">
-            <div class="flex items-baseline gap-0.5">
-              <span class="countdown font-mono text-lg sm:text-xl font-bold text-gray-900">
-                <span class="cd-hours" style="--value:0;">0</span>
-              </span>
-              <span class="text-[10px] font-bold opacity-50">時間</span>
-            </div>
-            <div class="flex items-baseline gap-0.5">
-              <span class="countdown font-mono text-lg sm:text-xl font-bold text-gray-900">
-                <span class="cd-min" style="--value:0;">0</span>
-              </span>
-              <span class="text-[10px] font-bold opacity-50">分</span>
-            </div>
-            <div class="flex items-baseline gap-0.5">
-              <span class="countdown font-mono text-lg sm:text-xl font-bold text-gray-900">
-                <span class="cd-sec" style="--value:0;">0</span>
-              </span>
-              <span class="text-[10px] font-bold opacity-50">秒</span>
-            </div>
-          </div>
+  <!-- ▼ 2. カウントダウン（紙の札をイメージした、余白の多い画面） ▼ -->
+  <dialog id="countdown_modal" class="modal">
+    <div class="modal-box bg-transparent shadow-none w-auto max-w-none p-8 overflow-visible">
+      <div class="aura rounded-full text-primary">
+        <div class="bg-white text-gray-800 rounded-full w-[min(84vw,27rem)] aspect-square flex flex-col items-center justify-center text-center">
+          <p class="font-bold">本郷祭まで あと</p>
+          <p class="text-primary font-bold my-2"><span class="cd-days text-8xl sm:text-9xl leading-none tabular-nums">0</span><span class="text-2xl ml-1 text-gray-800">日</span></p>
+          <p class="text-sm text-gray-500 tabular-nums"><span class="cd-hours">0</span>時間 <span class="cd-min">0</span>分 <span class="cd-sec">0</span>秒</p>
+          <p class="mt-4 text-xs sm:text-sm font-bold">2027年9月25日（土）・26日（日）</p>
+          <form method="dialog" class="mt-4"><button class="btn btn-primary btn-sm rounded-full px-6">サイトを見る</button></form>
         </div>
       </div>
     </div>
-    <form method="dialog" class="modal-backdrop bg-black/25">
-      <button>close</button>
-    </form>
+    <form method="dialog" class="modal-backdrop bg-slate-900/60"><button>閉じる</button></form>
   </dialog>
 
   <!-- ▼ 共通ナビバー ▼ -->
@@ -128,33 +98,35 @@
       title="クリックしてカウントダウンを拡大"
       class="flex absolute bottom-6 left-4 sm:left-8 z-20 opacity-0 scale-50 transition-all duration-500 ease-out cursor-pointer group"
     >
-      <div class="rounded-full shadow-[0_0_25px_rgba(0,91,172,0.25)]">
-        <div class="bg-white text-gray-900 rounded-full w-24 h-24 sm:w-28 sm:h-28 border border-primary/15 flex flex-col items-center justify-center p-2 group-hover:scale-105 transition-transform">
-          <span class="text-[8px] sm:text-[9px] font-bold text-primary tracking-tight">2027本郷祭まで</span>
-          <div class="flex items-baseline leading-none my-0.5">
-            <span class="text-[9px] sm:text-[10px] font-bold mr-0.5">あと</span>
-            <span class="cd-days font-mono text-2xl sm:text-3xl font-black text-primary tracking-tighter tabular-nums">277</span>
-            <span class="text-[10px] sm:text-xs font-bold ml-0.5">日</span>
-          </div>
-          <span class="text-[8px] sm:text-[9px] font-mono opacity-60">9.25 - 9.26</span>
+      <div class="aura rounded-full text-primary">
+        <div class="bg-white text-gray-800 rounded-full w-28 h-28 flex flex-col items-center justify-center">
+          <span class="text-[10px] font-bold">本郷祭まで</span>
+          <span class="text-primary font-bold"><span class="cd-days text-3xl tabular-nums">0</span><span class="text-xs ml-0.5 text-gray-800">日</span></span>
         </div>
       </div>
     </button>
 
     <!-- ヒーロー右下：白背景の最新ニュース枠 -->
-    <a id="hero-latest-news" href="news.html" class="absolute bottom-6 right-4 sm:right-8 z-20 bg-white text-gray-900 shadow-lg rounded-xl p-3 sm:p-4 max-w-[220px] sm:max-w-sm w-full border border-base-200 hover:scale-[1.02] transition-transform flex items-center justify-between gap-2 sm:gap-3"></a>
+    <div id="hero-toast" class="absolute bottom-6 right-4 sm:right-8 z-20 w-full max-w-[220px] sm:max-w-sm">
+      <div class="indicator w-full">
+        <button type="button" id="hero-toast-close" aria-label="お知らせを閉じる" class="indicator-item badge badge-secondary w-7 h-7 p-0 rounded-full cursor-pointer">✕</button>
+        <a id="hero-latest-news" href="news.html" class="w-full min-w-0 bg-white text-gray-900 shadow-lg rounded-md p-3 sm:p-4 flex items-center justify-between gap-2"></a>
+      </div>
+    </div>
   </section>
   <main class="max-w-6xl mx-auto px-4 py-20 space-y-24">
     <!-- 最新のお知らせ -->
-    <section>
-      <div class="flex justify-between items-end mb-6">
-        <div>
-          <span class="text-xs font-bold text-primary tracking-widest">NEWS</span>
-          <h2 class="text-2xl md:text-3xl font-bold">最新のお知らせ</h2>
-        </div>
-        <a href="news.html" class="btn btn-ghost btn-sm gap-1">一覧を見る <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+    <section class="grid lg:grid-cols-[15rem_1fr] gap-10 lg:gap-16">
+      <div class="flex justify-between lg:block">
+        <h2 class="text-4xl md:text-5xl font-bold">お知らせ</h2>
       </div>
-      <div id="top-news-list" class="divide-y divide-base-200 border-y border-base-200"></div>
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+          <div role="tablist" id="news-tabs" class="tabs tabs-border"></div>
+          <a href="news.html" class="btn btn-ghost btn-sm">一覧を見る <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+        </div>
+        <ul id="top-news-list" class="news-rows"></ul>
+      </div>
     </section>
 
     <!-- 私たちについて（濃紺単色 ＋ 大曲線 ＋ DaisyUI text-rotate ＋ 巨大数字実績） -->
@@ -169,7 +141,7 @@
         <div class="max-w-6xl mx-auto space-y-20">
           <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             <div class="lg:col-span-6 space-y-6">
-              <h2 class="text-2xl md:text-3xl font-bold tracking-wide">
+              <h2 class="text-4xl md:text-5xl font-bold">
                 私たちについて
               </h2>
 
@@ -216,7 +188,7 @@
               <div class="md:pr-10 space-y-2">
                 <p class="text-xs font-bold text-sky-200 tracking-wider">2026年度 総来場者数</p>
                 <div class="flex items-baseline gap-1.5">
-                  <span class="text-5xl lg:text-6xl font-black tracking-tight text-white font-mono">18,400</span>
+                  <span class="text-5xl lg:text-6xl font-black tracking-tight text-white tabular-nums">18,400</span>
                   <span class="text-lg font-bold text-sky-200">人</span>
                 </div>
                 <p class="text-xs text-white/75">2日間合計・本郷祭史上最多を記録</p>
@@ -225,7 +197,7 @@
               <div class="md:px-10 space-y-2">
                 <p class="text-xs font-bold text-sky-200 tracking-wider">参加企画・団体数</p>
                 <div class="flex items-baseline gap-1.5">
-                  <span class="text-5xl lg:text-6xl font-black tracking-tight text-white font-mono">100</span>
+                  <span class="text-5xl lg:text-6xl font-black tracking-tight text-white tabular-nums">100</span>
                   <span class="text-lg font-bold text-sky-200">企画</span>
                 </div>
                 <p class="text-xs text-white/75">クラス・部活動・委員会企画が集結</p>
@@ -234,7 +206,7 @@
               <div class="md:pl-10 space-y-2">
                 <p class="text-xs font-bold text-sky-200 tracking-wider">ステージ・配信 高評価率</p>
                 <div class="flex items-baseline gap-1.5">
-                  <span class="text-5xl lg:text-6xl font-black tracking-tight text-white font-mono">83.9</span>
+                  <span class="text-5xl lg:text-6xl font-black tracking-tight text-white tabular-nums">83.9</span>
                   <span class="text-lg font-bold text-sky-200">%</span>
                 </div>
                 <p class="text-xs text-white/75">講堂音響・照明・校内配信アンケート結果</p>
@@ -251,14 +223,11 @@
       </div>
     </section>
 
-    <!-- 主な取り組み（PICKUP PROJECTS：バッジ付き写真カード） -->
+    <!-- 主な取り組み -->
     <section>
-      <div class="flex justify-between items-end mb-8">
-        <div>
-          <span class="text-xs font-bold text-primary tracking-widest">PICKUP PROJECTS</span>
-          <h2 class="text-2xl md:text-3xl font-bold">主な取り組み</h2>
-        </div>
-        <a href="projects.html" class="btn btn-ghost btn-sm gap-1">すべて見る <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+      <div class="flex justify-between items-end mb-10">
+        <h2 class="text-4xl md:text-5xl font-bold">主な取り組み</h2>
+        <a href="projects.html" class="btn btn-ghost btn-sm">すべて見る <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
       </div>
       <div id="top-projects-list" class="grid md:grid-cols-3 gap-8"></div>
     </section>
@@ -267,7 +236,7 @@
   <div id="global-footer"></div>
   <script src="js/data.js"></script>
   <script>
-    // ▼ 1. 2段階ローディング（0〜5秒スピナー → 5〜10秒円形スケルトン → 10秒後にモーダル表示） ▼
+    // ▼ 1. 2段階ローディング（0〜5秒スピナー → 5〜10秒骨組み表示 → 10秒後にモーダル表示） ▼
     (function initIntroAndModal() {
       const loader = document.getElementById("intro-loader");
       const phaseSpinner = document.getElementById("loader-phase-spinner");
@@ -275,7 +244,19 @@
       const modal = document.getElementById("countdown_modal");
       const miniBadge = document.getElementById("hero-mini-countdown");
 
-      // 【5秒後】スピナーから円形スケルトンへ切り替え
+      const showMini = () => {
+        miniBadge.classList.remove("opacity-0", "scale-50");
+        miniBadge.classList.add("opacity-100", "scale-100");
+      };
+      if (document.documentElement.classList.contains("intro-seen")) {
+        loader.remove();
+        showMini();
+        modal.addEventListener("close", showMini);
+        return;
+      }
+      try { sessionStorage.setItem("hfIntroSeen", "1"); } catch (e) {}
+
+      // 【5秒後】スピナーから骨組み表示へ切り替え
       setTimeout(() => {
         if (phaseSpinner && phaseSkeleton) {
           phaseSpinner.style.opacity = "0";
@@ -378,10 +359,11 @@
       const latest = SITE_DATA.news[0];
       const heroNews = document.getElementById("hero-latest-news");
       if (latest && heroNews) {
+        heroNews.href = `news-detail.html?id=${latest.id}`;
         heroNews.innerHTML = `
           <div class="truncate">
             <div class="flex items-center gap-2 text-xs mb-1">
-              <span class="font-mono font-bold text-primary">${latest.date}</span>
+              <span class="tabular-nums font-bold text-primary">${latest.date}</span>
               <span class="badge badge-primary badge-xs">${latest.category}</span>
             </div>
             <p class="text-xs sm:text-sm font-bold truncate">${latest.title}</p>
@@ -391,41 +373,70 @@
       }
 
       const newsList = document.getElementById("top-news-list");
-      if (newsList) {
-        newsList.innerHTML = SITE_DATA.news.slice(0, 3).map(n => `
-          <a href="news-detail.html?id=${n.id}" class="py-4 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 hover:bg-base-200/50 px-2 transition">
-            <span class="text-sm opacity-60 font-mono">${n.date}</span>
-            <span class="badge badge-primary badge-outline badge-sm">${n.category}</span>
-            <span class="font-medium">${n.title}</span>
+      const newsTabs = document.getElementById("news-tabs");
+      if (newsList && newsTabs) {
+        const drawNews = (key) => {
+          newsList.innerHTML = SITE_DATA.news.filter(n => key === "すべて" || n.category === key).slice(0, 4).map(n => {
+            const [y, m, d] = n.date.split(".");
+            return `
+              <li>
+                <a href="news-detail.html?id=${n.id}">
+                  <time datetime="${y}-${m}-${d}" class="text-sm tabular-nums opacity-60">${n.date}</time>
+                  <span class="badge badge-soft badge-primary w-20">${n.category}</span>
+                  <p class="news-title">${n.title}${n === SITE_DATA.news[0] ? '<span class="badge badge-secondary badge-xs ml-2">新着</span>' : ""}</p>
+                  <span class="arrow" aria-hidden="true">→</span>
+                </a>
+              </li>`;
+          }).join("");
+        };
+        ["すべて", ...new Set(SITE_DATA.news.map(n => n.category))].forEach((key, i) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.role = "tab";
+          b.className = i ? "tab" : "tab tab-active";
+          b.textContent = key;
+          b.onclick = () => {
+            newsTabs.querySelectorAll(".tab").forEach(x => x.classList.toggle("tab-active", x === b));
+            drawNews(key);
+          };
+          newsTabs.appendChild(b);
+        });
+        drawNews("すべて");
+      }
+
+
+      const projList = document.getElementById("top-projects-list");
+      if (projList) {
+        // DaisyUI の card を hover-3d で包み、指先の位置に合わせて静かに傾ける
+        projList.innerHTML = SITE_DATA.projects.slice(0, 3).map(p => `
+          <a href="project-detail.html?id=${p.id}" class="hover-3d w-full">
+            <div class="card bg-base-100 w-full h-full shadow-sm">
+              <figure class="aspect-video bg-base-200">
+                <img src="${p.image}" alt="${p.title}" onerror="this.onerror=null;this.src='images/hero1.jpg'" class="w-full h-full object-cover" />
+              </figure>
+              <div class="card-body">
+                <h3 class="card-title flex-wrap">
+                  ${p.title}
+                  ${p.badge ? `<span class="badge badge-secondary">${p.badge}</span>` : ""}
+                </h3>
+                <p class="leading-relaxed opacity-80">${p.desc}</p>
+                <div class="card-actions justify-end">
+                  ${p.tags.map(t => `<span class="badge badge-outline">${t}</span>`).join("")}
+                </div>
+              </div>
+            </div>
+            <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
           </a>
         `).join("");
       }
 
-      const projList = document.getElementById("top-projects-list");
-      if (projList) {
-        projList.innerHTML = SITE_DATA.projects.slice(0, 3).map((p, idx) => `
-          <a href="projects.html" class="card bg-base-100 border border-base-200 shadow-sm hover:shadow-md transition overflow-hidden group">
-            <figure class="aspect-video bg-base-200 overflow-hidden">
-              <img
-                src="${p.image || ''}"
-                alt="${p.title}"
-                onerror="this.src='images/hero' + (${idx} + 1) + '.jpg'"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-            </figure>
-            <div class="card-body">
-              <h3 class="card-title text-lg flex-wrap gap-2">
-                <span>${p.title}</span>
-                ${p.badge ? `<div class="badge badge-primary badge-sm">${p.badge}</div>` : ''}
-              </h3>
-              <p class="text-sm opacity-80 leading-relaxed">${p.desc}</p>
-              <div class="card-actions justify-end mt-4">
-                ${(p.tags || []).map(tag => `<div class="badge badge-outline text-xs">${tag}</div>`).join("")}
-              </div>
-            </div>
-          </a>
-        `).join("");
-      }
+
+      const toast = document.getElementById("hero-toast");
+      if (document.documentElement.classList.contains("toast-closed")) toast.remove();
+      document.getElementById("hero-toast-close").onclick = () => {
+        toast.remove();
+        try { sessionStorage.setItem("hfToastClosed", "1"); } catch (e) {}
+      };
 
       if (window.lucide) window.lucide.createIcons();
     })();

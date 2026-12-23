@@ -1,67 +1,87 @@
 <!DOCTYPE html>
 <html lang="ja" data-theme="corporate">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ABOUT | 本郷祭実行委員会</title>
-  <link rel="stylesheet" href="css/style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>私たちについて | 本郷祭実行委員会 2027</title>
+  <link rel="stylesheet" href="css/style.css">
   <script src="js/layout.js"></script>
 </head>
-<body class="bg-base-100 text-base-content pt-20">
-
+<body class="bg-base-100 text-base-content antialiased">
   <div id="global-header"></div>
 
-  <main class="max-w-4xl mx-auto px-4 py-12 space-y-20">
-    <div class="border-b border-base-200 pb-8">
-      <span class="text-xs font-bold text-primary tracking-widest">ABOUT US</span>
-      <h1 class="text-3xl md:text-5xl font-black mt-2">実行委員会について</h1>
-    </div>
+  <!-- 横長バナー：images/about-banner.jpg（1920×640px） -->
+  <div class="mt-[4.5rem] w-full aspect-[3/1] min-h-56 bg-[#004080]">
+    <img src="images/about-banner.jpg" alt="本郷祭の風景" class="w-full h-full object-cover" onerror="this.remove()">
+  </div>
 
-    <section class="space-y-4">
-      <h2 class="text-2xl font-bold flex items-center gap-2">
-        <i data-lucide="users" class="w-6 h-6 text-primary"></i> 生徒主体で創り上げる最高峰の舞台
-      </h2>
-      <p class="leading-relaxed opacity-85">
-        本郷祭実行委員会は、毎年開催される文化祭「本郷祭」の企画・運営・広報・設備管理を一手に担う生徒組織です。学年やクラスの枠を超えた有志メンバーが集まり、約1年間にわたる準備期間を経て、数千人規模の来場者を迎える大イベントを創り上げています。
-      </p>
+  <main class="max-w-5xl mx-auto px-6 pt-10 pb-8 space-y-28">
+    <section>
+      <div class="breadcrumbs text-sm mb-8">
+        <ul><li><a href="index.html">ホーム</a></li><li>私たちについて</li></ul>
+      </div>
+      <p class="text-sm font-bold text-primary mb-4">本郷祭実行委員会</p>
+      <h1 class="text-4xl md:text-6xl font-bold leading-snug">本郷祭という一つの体験を、<br>ゼロからつくる。</h1>
+      <p class="mt-8 max-w-2xl leading-loose">私たちは、本郷祭の企画・運営を担う生徒主体の組織です。参加団体の挑戦を最大化し、来場者が心地よく過ごせる2日間を、学年やクラスを越えて準備しています。</p>
+      <img src="images/about.jpg" alt="実行委員会の活動風景" class="mt-12 w-full aspect-[21/9] object-cover rounded-sm" onerror="this.remove()">
     </section>
 
-    <section class="space-y-6">
-      <h2 class="text-2xl font-bold flex items-center gap-2">
-        <i data-lucide="compass" class="w-6 h-6 text-primary"></i> 活動方針・理念
-      </h2>
-      <div class="grid md:grid-cols-3 gap-6">
-        <div class="card bg-base-200">
-          <div class="card-body">
-            <span class="text-primary font-black text-2xl">01</span>
-            <h3 class="card-title text-lg">挑戦の最大化</h3>
-            <p class="text-sm opacity-80">参加団体やクラスが持つアイデアを最大限に実現できるよう、制度と環境の両面からサポートします。</p>
-          </div>
-        </div>
-        <div class="card bg-base-200">
-          <div class="card-body">
-            <span class="text-primary font-black text-2xl">02</span>
-            <h3 class="card-title text-lg">圧倒的な来場者体験</h3>
-            <p class="text-sm opacity-80">ゲートをくぐった瞬間から帰路につくまで、一貫した世界観と快適な導線を提供します。</p>
-          </div>
-        </div>
-        <div class="card bg-base-200">
-          <div class="card-body">
-            <span class="text-primary font-black text-2xl">03</span>
-            <h3 class="card-title text-lg">安全と信頼の徹底</h3>
-            <p class="text-sm opacity-80">防災・衛生・混雑管理において妥協のない基準を設け、誰もが安心して楽しめる場を守ります。</p>
-          </div>
-        </div>
+    <section>
+      <h2 class="text-3xl md:text-4xl font-bold mb-8">2026年度の歩み</h2>
+      <div class="stats stats-vertical md:stats-horizontal w-full shadow-sm">
+        <div class="stat"><div class="stat-title">総来場者数</div><div class="stat-value text-primary">18,400<span class="text-base ml-1">人</span></div><div class="stat-desc">2日間合計・過去最多</div></div>
+        <div class="stat"><div class="stat-title">参加企画</div><div class="stat-value text-primary">100<span class="text-base ml-1">企画</span></div><div class="stat-desc">クラス・部活動・委員会</div></div>
+        <div class="stat"><div class="stat-title">ステージ・配信の高評価</div><div class="stat-value text-primary">83.9<span class="text-base ml-1">%</span></div><div class="stat-desc">アンケート結果</div></div>
       </div>
     </section>
 
-    <section class="bg-base-200 p-8 rounded-2xl space-y-4">
-      <h2 class="text-2xl font-bold flex items-center gap-2">
-        <i data-lucide="git-merge" class="w-6 h-6 text-primary"></i> 本郷祭との関係
-      </h2>
-      <p class="leading-relaxed opacity-85">
-        本郷祭の主役は、展示・公演・模擬店に出展するすべての生徒たちです。実行委員会は、各団体と学校（教職員）、そして地域の皆様や来場者をつなぐ「ハブ（中核）」として機能し、全体の統一感とクオリティを引き上げる役割を担っています。
-      </p>
+    <section class="grid md:grid-cols-[14rem_1fr] gap-8">
+      <h2 class="text-3xl md:text-4xl font-bold">大切にすること</h2>
+      <dl class="about-rows">
+        <div class="pb-8"><dt class="text-lg font-bold text-primary">挑戦を最大化する</dt><dd class="mt-2 leading-loose">参加団体のアイデアが実現できるよう、制度と環境の両面から支えます。</dd></div>
+        <div class="py-8"><dt class="text-lg font-bold text-primary">迷わせない来場者体験</dt><dd class="mt-2 leading-loose">正門から帰り道まで、一貫した世界観と分かりやすい導線を届けます。</dd></div>
+        <div class="pt-8"><dt class="text-lg font-bold text-primary">安全と信頼を守る</dt><dd class="mt-2 leading-loose">防災・衛生・混雑の管理に基準を設け、誰もが安心できる場を守ります。</dd></div>
+      </dl>
+    </section>
+
+    <section>
+      <h2 class="text-3xl md:text-4xl font-bold mb-8">部門のご紹介</h2>
+      <div class="bg-primary text-primary-content rounded-lg p-8 mb-6">
+        <h3 class="text-2xl font-bold">部門統括会</h3>
+        <p class="mt-2 leading-loose">各部門をまとめ、本郷祭全体の方針と進行を調整します。</p>
+      </div>
+      <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <li class="card bg-base-100 shadow-sm overflow-hidden">
+          <figure class="bg-base-200"><img src="images/dept-stage.jpg" alt="舞台部の活動" class="w-full aspect-video object-cover" onerror="this.parentElement.remove()"></figure>
+          <div class="card-body"><h3 class="card-title text-xl">舞台部</h3><p class="leading-loose">講堂などのステージを担当します。</p></div>
+        </li>
+        <li class="card bg-base-100 shadow-sm overflow-hidden">
+          <figure class="bg-base-200"><img src="images/dept-decor.jpg" alt="装飾部の活動" class="w-full aspect-video object-cover" onerror="this.parentElement.remove()"></figure>
+          <div class="card-body"><h3 class="card-title text-xl">装飾部</h3><p class="leading-loose">正門や校内の装飾を担当します。</p></div>
+        </li>
+        <li class="card bg-base-100 shadow-sm overflow-hidden">
+          <figure class="bg-base-200"><img src="images/dept-pr.jpg" alt="広報部の活動" class="w-full aspect-video object-cover" onerror="this.parentElement.remove()"></figure>
+          <div class="card-body"><h3 class="card-title text-xl">広報部</h3><p class="leading-loose">本郷祭の魅力を校内外に伝えます。</p></div>
+        </li>
+        <li class="card bg-base-100 shadow-sm overflow-hidden">
+          <figure class="bg-base-200"><img src="images/dept-plan.jpg" alt="企画部の活動" class="w-full aspect-video object-cover" onerror="this.parentElement.remove()"></figure>
+          <div class="card-body"><h3 class="card-title text-xl">企画部</h3><p class="leading-loose">本郷祭を盛り上げる企画を担当します。</p></div>
+        </li>
+        <li class="card bg-base-100 shadow-sm overflow-hidden">
+          <figure class="bg-base-200"><img src="images/dept-market.jpg" alt="本郷市部の活動" class="w-full aspect-video object-cover" onerror="this.parentElement.remove()"></figure>
+          <div class="card-body"><h3 class="card-title text-xl">本郷市部</h3><p class="leading-loose">紹介文を準備中です。</p></div>
+        </li>
+        <li class="card bg-base-100 shadow-sm overflow-hidden">
+          <figure class="bg-base-200"><img src="images/dept-digital.jpg" alt="ディジタル推進部の活動" class="w-full aspect-video object-cover" onerror="this.parentElement.remove()"></figure>
+          <div class="card-body"><h3 class="card-title text-xl">ディジタル推進部</h3><p class="leading-loose">Webやデジタル技術の活用を担当します。</p></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="bg-base-200 rounded-sm p-8 md:p-12 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold">次の本郷祭は、2027年9月25日（土）・26日（日）</h2>
+      <p class="mt-4 leading-loose">参加団体と学校、地域、来場者をつなぐ中心として準備を進めています。</p>
+      <a href="contact.html" class="btn btn-primary mt-8">お問い合わせ</a>
     </section>
   </main>
 

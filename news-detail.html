@@ -18,13 +18,13 @@
     <div class="max-w-3xl mx-auto px-6">
       
       <!-- パンくずリスト -->
-      <nav class="text-xs sm:text-sm text-base-content/60 mb-8 flex items-center gap-2">
-        <a href="index.html" class="hover:text-primary transition-colors">TOP</a>
-        <span>/</span>
-        <a href="news.html" class="hover:text-primary transition-colors">NEWS</a>
-        <span>/</span>
-        <span id="breadcrumb-title" class="truncate max-w-[200px] sm:max-w-sm text-base-content/80">記事詳細</span>
-      </nav>
+      <div class="breadcrumbs text-sm mb-6">
+        <ul>
+          <li><a href="index.html">ホーム</a></li>
+          <li><a href="news.html">お知らせ</a></li>
+          <li id="breadcrumb-title">記事詳細</li>
+        </ul>
+      </div>
 
       <!-- 記事本体 -->
       <article id="article-container" class="bg-white rounded-2xl p-6 sm:p-10 shadow-sm border border-base-200">

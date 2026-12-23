@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="corporate">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>取り組み詳細 | 本郷祭実行委員会 2027</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/layout.js"></script>
+  <script src="js/data.js"></script>
+</head>
+<body class="bg-base-100 text-base-content antialiased">
+  <div id="global-header"></div>
+
+  <main class="max-w-3xl mx-auto px-6 pt-28 pb-16">
+    <div class="breadcrumbs text-sm mb-6">
+      <ul>
+        <li><a href="index.html">ホーム</a></li>
+        <li><a href="projects.html">主な取り組み</a></li>
+        <li id="breadcrumb-title">詳細</li>
+      </ul>
+    </div>
+    <article id="project" class="space-y-8"></article>
+  </main>
+
+  <div id="global-footer"></div>
+
+  <script>
+    (function () {
+      const id = new URLSearchParams(location.search).get("id");
+      const p = SITE_DATA.projects.find(item => String(item.id) === id);
+      const box = document.getElementById("project");
+
+      if (!p) {
+        box.innerHTML = `<p>お探しの取り組みが見つかりませんでした。パンくずリストの「主な取り組み」から選び直してください。</p>`;
+        return;
+      }
+
+      document.title = `${p.title} | 本郷祭実行委員会 2027`;
+      document.getElementById("breadcrumb-title").textContent = p.title;
+      box.innerHTML = `
+        <h1 class="text-2xl md:text-3xl font-bold leading-snug">${p.title}</h1>
+        <img src="${p.image}" alt="${p.title}" class="w-full aspect-video object-cover rounded-2xl bg-base-200" onerror="this.remove()">
+        <p class="leading-loose">${p.body || p.desc}</p>
+        <div class="flex flex-wrap gap-2">
+          ${(p.tags || []).map(t => `<span class="badge badge-outline">${t}</span>`).join("")}
+        </div>
+      `;
+    })();
+  </script>
+</body>
+</html>

@@ -13,89 +13,42 @@
 
   <main class="max-w-5xl mx-auto px-4 py-12 space-y-20">
     <div class="border-b border-base-200 pb-8">
-      <span class="text-xs font-bold text-primary tracking-widest">ORGANIZATION</span>
-      <h1 class="text-3xl md:text-5xl font-black mt-2">組織体制・スケジュール</h1>
+      <h1 class="text-4xl md:text-6xl font-bold">組織体制・スケジュール</h1>
     </div>
 
     <section class="space-y-6">
-      <h2 class="text-2xl font-bold">各部門の役割</h2>
-      <div class="overflow-x-auto bg-base-100 border border-base-200 rounded-xl">
-        <table class="table">
-          <thead class="bg-base-200">
-            <tr>
-              <th>部門名</th>
-              <th>主なミッション</th>
-              <th>連携先</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="font-bold text-primary">総務・企画部門</td>
-              <td>全体統括、予算管理、参加団体審査、ステージ・全体企画運営</td>
-              <td>生徒会・全参加団体</td>
-            </tr>
-            <tr>
-              <td class="font-bold text-primary">広報・デザイン部門</td>
-              <td>ブランド設計、パンフレット・ポスター・Web・SNS制作</td>
-              <td>印刷会社・外部メディア</td>
-            </tr>
-            <tr>
-              <td class="font-bold text-primary">会場・設備部門</td>
-              <td>装飾施工、備品・電気配分、講堂・ステージ音響照明オペレーション</td>
-              <td>学校施設管理・機材業者</td>
-            </tr>
-            <tr>
-              <td class="font-bold text-primary">当日運営・安全部門</td>
-              <td>受付、来場者誘導、警備・防災計画、衛生・ゴミ分別管理</td>
-              <td>PTA・警備スタッフ</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <h2 class="text-3xl md:text-4xl font-bold">組織図</h2>
+      <p class="bg-primary text-primary-content rounded-lg p-6 text-center text-xl font-bold">部門統括会</p>
+      <ul class="grid grid-cols-2 md:grid-cols-3 gap-4">
+        <li class="bg-base-200 rounded-lg p-6 text-center text-lg font-bold">舞台部</li>
+        <li class="bg-base-200 rounded-lg p-6 text-center text-lg font-bold">装飾部</li>
+        <li class="bg-base-200 rounded-lg p-6 text-center text-lg font-bold">広報部</li>
+        <li class="bg-base-200 rounded-lg p-6 text-center text-lg font-bold">企画部</li>
+        <li class="bg-base-200 rounded-lg p-6 text-center text-lg font-bold">本郷市部</li>
+        <li class="bg-base-200 rounded-lg p-6 text-center text-lg font-bold">ディジタル推進部</li>
+      </ul>
     </section>
 
     <section class="space-y-6">
-      <h2 class="text-2xl font-bold">年間活動スケジュール</h2>
-      <ul class="timeline timeline-snap-icon max-md:timeline-compact timeline-vertical">
+      <h2 id="schedule" class="scroll-mt-24 text-3xl md:text-4xl font-bold">年間活動スケジュール</h2>
+      <ol class="schedule">
         <li>
-          <div class="timeline-middle"><i data-lucide="check-circle-2" class="w-5 h-5 text-primary"></i></div>
-          <div class="timeline-start md:text-end mb-10">
-            <time class="font-mono italic text-primary font-bold">4月 - 5月</time>
-            <div class="text-lg font-black">新体制発足・テーマ決定</div>
-            <p class="text-sm opacity-80">新入生の加入、各部門のリーダー選出、今年度の本郷祭テーマおよび基本方針の策定。</p>
-          </div>
-          <hr class="bg-primary" />
+          <p class="schedule-month">4月 – 5月</p>
+          <div class="schedule-body"><h3 class="text-xl font-bold">新体制発足・テーマ決定</h3><p class="mt-2 leading-loose">新入生の加入、各部門のリーダー選出、テーマと基本方針の策定。</p></div>
         </li>
         <li>
-          <hr class="bg-primary" />
-          <div class="timeline-middle"><i data-lucide="check-circle-2" class="w-5 h-5 text-primary"></i></div>
-          <div class="timeline-end mb-10">
-            <time class="font-mono italic text-primary font-bold">6月 - 7月</time>
-            <div class="text-lg font-black">参加団体募集・企画審査</div>
-            <p class="text-sm opacity-80">クラス・部活動からの出展企画書受付、安全面・設備面のヒアリングと調整。</p>
-          </div>
-          <hr class="bg-primary" />
+          <p class="schedule-month">6月 – 7月</p>
+          <div class="schedule-body"><h3 class="text-xl font-bold">参加団体募集・企画審査</h3><p class="mt-2 leading-loose">出展企画書の受付と、安全面・設備面の確認と調整。</p></div>
         </li>
         <li>
-          <hr class="bg-primary" />
-          <div class="timeline-middle"><i data-lucide="check-circle-2" class="w-5 h-5 text-primary"></i></div>
-          <div class="timeline-start md:text-end mb-10">
-            <time class="font-mono italic text-primary font-bold">8月（夏休み）</time>
-            <div class="text-lg font-black">装飾制作・広報物入稿</div>
-            <p class="text-sm opacity-80">正門アーチや大型装飾の製作開始、公式パンフレット編集・Webサイト公開。</p>
-          </div>
-          <hr />
+          <p class="schedule-month">8月</p>
+          <div class="schedule-body"><h3 class="text-xl font-bold">装飾制作・広報物の入稿</h3><p class="mt-2 leading-loose">正門アーチや大型装飾の制作、パンフレット編集とWebサイト公開。</p></div>
         </li>
         <li>
-          <hr />
-          <div class="timeline-middle"><i data-lucide="sparkles" class="w-5 h-5 text-primary"></i></div>
-          <div class="timeline-end mb-10">
-            <time class="font-mono italic text-primary font-bold">9月 - 10月</time>
-            <div class="text-lg font-black">前日準備・本郷祭当日・総括</div>
-            <p class="text-sm opacity-80">会場設営、リハーサルを経て本郷祭を開催。終了後は片付けと次年度への引き継ぎ書作成。</p>
-          </div>
+          <p class="schedule-month">9月 – 10月</p>
+          <div class="schedule-body"><h3 class="text-xl font-bold">前日準備・当日・総括</h3><p class="mt-2 leading-loose">会場設営とリハーサル、本郷祭の開催、片付けと引き継ぎ。</p></div>
         </li>
-      </ul>
+      </ol>
     </section>
   </main>
 
